@@ -934,6 +934,7 @@ $tiers = get_event_tiers($pdo, $event['id']);
             <!-- Tier Cards Grid -->
             <div class="tiers-grid">
                 <?php foreach ($tiers as $tier): 
+                    if ($tier['tier_code'] === 'custom_package') continue;
                     $isCorporate = ($tier['tier_code'] === 'corporate_table');
                     $perksList = !empty($tier['perks_json']) ? json_decode($tier['perks_json'], true) : [];
                 ?>

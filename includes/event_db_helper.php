@@ -60,6 +60,19 @@ function ensure_event_tables_exist($pdo = null) {
         // Table may not exist yet
     }
 
+    // Ensure Custom Price Package tier exists
+    try {
+        $customCheck = $pdo->prepare("SELECT id FROM `tp_ticket_tiers` WHERE `tier_code` = 'custom_package' LIMIT 1");
+        $customCheck->execute();
+        if (!$customCheck->fetch()) {
+            $pdo->exec("INSERT INTO `tp_ticket_tiers` 
+                (`event_id`, `tier_code`, `tier_name`, `badge_label`, `price_kes`, `seats_per_unit`, `perks_json`, `max_capacity`, `is_featured`, `is_active`, `sort_order`) 
+                VALUES (1, 'custom_package', 'Custom Price Package', 'Flexible Amount', 0.00, 1, '[\"Custom Contribution / Package\", \"Full Event Access & VIP Accreditation\", \"Turning Point Magazine 3rd Edition Copies\"]', 100, 0, 1, 3)");
+        }
+    } catch (Exception $e) {
+        // Table may not exist yet or DB issue
+    }
+
     return true;
 }
 

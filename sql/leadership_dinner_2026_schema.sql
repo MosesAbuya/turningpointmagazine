@@ -167,6 +167,20 @@ INSERT INTO `tp_ticket_tiers` (
   1,
   1,
   2
+),
+(
+  3,
+  1,
+  'custom_package',
+  'Custom Price Package',
+  'Flexible Amount',
+  0.00,
+  1,
+  '["Custom Package / Sponsorship Contribution", "Full Event Access & VIP Accreditation", "Turning Point Magazine 3rd Edition Copies"]',
+  100,
+  0,
+  1,
+  3
 ) ON DUPLICATE KEY UPDATE 
   `tier_name` = VALUES(`tier_name`),
   `badge_label` = VALUES(`badge_label`),

@@ -33,11 +33,16 @@ try {
 
     $tierId = intval($input['tier_id'] ?? 0);
     $quantity = max(1, intval($input['quantity'] ?? 1));
+    $customAmount = floatval($input['custom_amount'] ?? 0);
+    $customPurpose = trim($input['custom_purpose'] ?? '');
     $orgName = trim($input['organization_name'] ?? '');
     $contactName = trim($input['contact_name'] ?? '');
     $contactEmail = trim($input['contact_email'] ?? '');
     $contactPhone = trim($input['contact_phone'] ?? '');
     $dietaryNotes = trim($input['dietary_notes'] ?? '');
+    if (!empty($customPurpose)) {
+        $dietaryNotes = !empty($dietaryNotes) ? ("Purpose: " . $customPurpose . " | " . $dietaryNotes) : ("Purpose: " . $customPurpose);
+    }
     $dataConsent = !empty($input['data_consent']);
 
     if (!$dataConsent) {
@@ -61,21 +66,41 @@ try {
     $tier = $stmtTier->fetch(PDO::FETCH_ASSOC);
 
     if (!$tier) {
-        // Fallback to default tier
-        $stmtTier = $pdo->query("SELECT * FROM tp_ticket_tiers WHERE is_active = 1 ORDER BY sort_order ASC LIMIT 1");
-        $tier = $stmtTier->fetch(PDO::FETCH_ASSOC);
+        // Check if custom package was requested
+        if ($tierId === 3 || (!empty($input['tier_code']) && $input['tier_code'] === 'custom_package')) {
+            $stmtCustom = $pdo->query("SELECT * FROM tp_ticket_tiers WHERE tier_code = 'custom_package' AND is_active = 1 LIMIT 1");
+            $tier = $stmtCustom->fetch(PDO::FETCH_ASSOC);
+        }
         if (!$tier) {
-            echo json_encode(['status' => 'error', 'message' => 'Selected ticket package is not available.']);
-            exit;
+            // Fallback to default tier
+            $stmtTier = $pdo->query("SELECT * FROM tp_ticket_tiers WHERE is_active = 1 ORDER BY sort_order ASC LIMIT 1");
+            $tier = $stmtTier->fetch(PDO::FETCH_ASSOC);
+            if (!$tier) {
+                echo json_encode(['status' => 'error', 'message' => 'Selected ticket package is not available.']);
+                exit;
+            }
         }
     }
 
     $eventId = intval($tier['event_id']);
     $bookingType = $tier['tier_code'];
     $seatsPerUnit = intval($tier['seats_per_unit']);
-    $totalSeats = $quantity * $seatsPerUnit;
-    $unitPrice = floatval($tier['price_kes']);
-    $totalAmount = $quantity * $unitPrice;
+
+    if ($bookingType === 'custom_package') {
+        if ($customAmount < 1000) {
+            echo json_encode(['status' => 'error', 'message' => 'Please enter a valid custom amount of at least KES 1,000.']);
+            exit;
+        }
+        $unitPrice = $customAmount;
+        $totalAmount = $customAmount;
+        $quantity = 1;
+        $totalSeats = 1;
+    } else {
+        $totalSeats = $quantity * $seatsPerUnit;
+        $unitPrice = floatval($tier['price_kes']);
+        $totalAmount = $quantity * $unitPrice;
+    }
+
     $totalAmountSubunits = intval(round($totalAmount * 100)); // Paystack uses subunits (cents/kobo)
 
     // Corporate table requires organization name

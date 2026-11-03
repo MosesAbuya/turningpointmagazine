@@ -16,7 +16,10 @@ if (!$event) {
     die("Event information currently unavailable.");
 }
 
-$tiers = get_event_tiers($pdo, $event['id']);
+$allTiers = get_event_tiers($pdo, $event['id']);
+$tiers = array_values(array_filter($allTiers, function($t) {
+    return $t['tier_code'] !== 'custom_package';
+}));
 
 // Default selected tier from query parameter if present
 $selectedTierCode = $_GET['tier'] ?? 'corporate_table';
