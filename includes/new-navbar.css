@@ -1,869 +1,820 @@
 /* ---------------------------------- */
-/* 1. Global & Fonts
+/* Turning Point — Soft Glassmorphic Floating Nav & Mega Menu
+/* Palette:
+/*   Terracotta Red (Primary / Courage): #C84B31
+/*   Deep Blue (Trust / Credibility):    #1B3B6F
+/*   African Green (Hope / Growth):      #1F7A52
+/*   Golden Yellow (Positive Change):    #E5A93B
+/*   Warm Cream (Humanity / Authority):  #FAF6EF
 /* ---------------------------------- */
 @font-face {
   font-family: florania;
-  src: url(assets/fonts/florania.otf) format("opentype");
+  src: url(../assets/fonts/florania.otf) format("opentype");
 }
 
 :root {
-  --brand-red: #ff0000;
-  --brand-red-dark: #cc0000;
-  --brand-black: #1a1a1a;
-  --brand-teal: #008080;
-  --brand-pink: #e6007e;
-  --bg-light: #f8f9fa;
-  --bg-white: #ffffff;
-  --text-dark: #333;
-  --text-light: #666;
-  --text-on-dark: #f0f0f0;
-  --border-color-light: #eee;
-  --border-color-dark: #444;
-  --nav-red-right: #cc0000;
+  --tp-terracotta: #c84b31;
+  --tp-terracotta-dark: #a93b24;
+  --tp-deep-blue: #1b3b6f;
+  --tp-african-green: #1f7a52;
+  --tp-african-green-dark: #165d3e;
+  --tp-golden-yellow: #e5a93b;
+  --tp-warm-cream: #faf6ef;
+  --tp-ink: #18263b;
+  --tp-muted: #52637a;
+
+  /* Compatibility aliases */
+  --brand-red: #c84b31;
+  --brand-red-dark: #a93b24;
+  --brand-black: #1b3b6f;
+  --brand-teal: #1f7a52;
 }
 
 body {
-  padding-top: 148px;
+  padding-top: 0;
 }
 
-/* --- Base Animations --- */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+body.tp-mega-open {
+  overflow: hidden;
 }
 
 /* ---------------------------------- */
-/* 2. Main Nav (Top Black/Red Layer)
+/* 1. LHS Logo Header (Not Sticky — Disappears on Scroll)
 /* ---------------------------------- */
-.tp-main-nav {
-  background: var(--brand-black);
-  color: var(--text-on-dark);
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: sticky;
-  top: 10px;
-  z-index: 1009; /* High z-index */
-  width: 95%;
-  max-width: 1200px;
-  margin: 0 auto;
-  border-radius: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-}
-
-/* --- Scrolled Background Element --- */
-.tp-main-nav::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  background: transparent;
-  clip-path: none;
-  opacity: 0;
-  z-index: 2;
-  transition: opacity 0.4s ease, background-color 0.4s ease;
-}
-
-/* --- Scrolled State --- */
-.tp-main-nav {
-  /* This will be the RIGHT side color (Red) */
-  background-color: var(--nav-red-right);
-  border-bottom-color: transparent;
-}
-.tp-main-nav::before {
-  /* This creates the LEFT side (Black) with the slant */
-  background: var(--brand-black);
-  /* UPDATED: Slant moved left */
-  clip-path: polygon(
-    0% 0%,
-    /* top left */ 20% 0%,
-    /* top start of slant */ 25% 100%,
-    /* bottom end of slant */ 0% 100% /* bottom left */
-  );
-  opacity: 1;
-}
-
-.tp-main-nav-content {
+.tp-top-logo-header {
   position: relative;
-  z-index: 3;
   width: 100%;
+  min-height: 76px;
+  padding: 16px 28px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  min-height: 73px;
+  justify-content: flex-start;
+  z-index: 1005;
+  box-sizing: border-box;
+  pointer-events: none;
 }
 
 .tp-nav-logo {
+  pointer-events: auto;
   flex: 0 0 auto;
-  min-width: 150px;
-  padding-right: 20px;
 }
+
+.tp-nav-logo a {
+  text-decoration: none;
+  display: inline-block;
+}
+
 .tp-logo-text {
   font-family: "florania", sans-serif;
-  color: var(--brand-red);
+  color: #ff0000;
   font-size: 2.2rem;
+  line-height: 1.1;
   margin: 0;
-  text-decoration: none;
-  transition: color 0.4s ease;
-}
-/* Logo text is RED on scroll (on black bg) */
-.tp-main-nav .tp-logo-text {
-  color: var(--brand-red);
-}
-.tp-nav-logo a {
   text-decoration: none;
 }
 
-/* --- Main Menu Links (on Black/Red) --- */
-.tp-nav-menu {
+/* ---------------------------------- */
+/* 2. RHS Sticky Floating Trigger Button (Soft Frosted Pill)
+/* ---------------------------------- */
+.tp-floating-menu-btn {
+  position: fixed;
+  top: 16px;
+  right: 28px;
+  z-index: 2050;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(250, 246, 239, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--tp-deep-blue);
+  font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(27, 59, 111, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.tp-floating-menu-btn:hover {
+  background: var(--tp-terracotta);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--tp-warm-cream);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(200, 75, 49, 0.28);
+}
+
+.tp-floating-menu-btn.is-open {
+  background: var(--tp-terracotta);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--tp-warm-cream);
+}
+
+.tp-btn-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 18px;
+  height: 18px;
+}
+
+.tp-btn-bars span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.tp-floating-menu-btn.is-open .tp-btn-bars span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.tp-floating-menu-btn.is-open .tp-btn-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.tp-floating-menu-btn.is-open .tp-btn-bars span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---------------------------------- */
+/* 3. Mega Menu Backdrop & Soft Frosted Shell
+/* ---------------------------------- */
+.tp-mega-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 59, 111, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 2030;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.tp-mega-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tp-mega-menu {
+  position: fixed;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-14px) scale(0.99);
+  width: min(1240px, calc(100vw - 28px));
+  max-height: calc(100vh - 82px);
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(200, 75, 49, 0.13) 0%, rgba(200, 75, 49, 0) 42%),
+    radial-gradient(circle at 10% 18%, rgba(31, 122, 82, 0.11) 0%, rgba(31, 122, 82, 0) 44%),
+    radial-gradient(circle at 52% 96%, rgba(229, 169, 59, 0.14) 0%, rgba(229, 169, 59, 0) 46%),
+    rgba(250, 246, 239, 0.92);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 32px 84px rgba(27, 59, 111, 0.22),
+    0 10px 28px rgba(27, 59, 111, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  z-index: 2040;
+  font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
+  color: var(--tp-ink);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.26s ease, visibility 0.26s ease;
+  box-sizing: border-box;
+}
+
+.tp-mega-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* ---------------------------------- */
+/* 4. Utility Strip
+/* ---------------------------------- */
+.tp-mega-utility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 26px;
+  font-size: 0.74rem;
+  color: var(--tp-muted);
+  border-bottom: 1px solid rgba(27, 59, 111, 0.08);
+  background: rgba(255, 255, 255, 0.42);
+  border-radius: 22px 22px 0 0;
+}
+
+.tp-mega-utility-left {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--tp-deep-blue);
+}
+
+.tp-mega-utility-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tp-mega-utility-links a {
+  color: var(--tp-muted);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.tp-mega-utility-links a:hover,
+.tp-mega-utility-links a.tp-active-link {
+  color: var(--tp-terracotta);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* ---------------------------------- */
+/* 5. Header Row (Logo, Pill Search, Glass Actions)
+/* ---------------------------------- */
+.tp-mega-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 26px 8px;
+}
+
+.tp-mega-brand {
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.tp-mega-logo-text {
+  font-size: 1.55rem;
+  color: var(--tp-terracotta);
+}
+
+.tp-mega-search-form {
+  flex: 1 1 380px;
+  max-width: 480px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tp-mega-search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 42px 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 59, 111, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--tp-ink);
+  font-family: inherit;
+  font-size: 0.85rem;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(27, 59, 111, 0.04);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tp-mega-search-input::placeholder {
+  color: #6b7a90;
+}
+
+.tp-mega-search-input:focus {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--tp-african-green);
+  box-shadow: 0 0 0 3px rgba(31, 122, 82, 0.12);
+}
+
+.tp-mega-search-submit {
+  position: absolute;
+  right: 5px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(27, 59, 111, 0.08);
+  color: var(--tp-deep-blue);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.82rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tp-mega-search-submit:hover {
+  background: var(--tp-terracotta);
+  color: #ffffff;
+}
+
+.tp-mega-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tp-mega-lang-select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 59, 111, 0.12);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--tp-deep-blue);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tp-mega-lang-select:hover,
+.tp-mega-lang-select:focus {
+  border-color: var(--tp-deep-blue);
+  background: #ffffff;
+}
+
+.tp-mega-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 59, 111, 0.12);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--tp-deep-blue);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tp-mega-icon-link:hover {
+  background: var(--tp-deep-blue);
+  border-color: var(--tp-deep-blue);
+  color: var(--tp-warm-cream);
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------- */
+/* 6. Soft Pill Tab Bar (Bluebird / Aakriti Inspired)
+/* ---------------------------------- */
+.tp-mega-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 26px 9px;
+  border-bottom: 1px solid rgba(27, 59, 111, 0.08);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tp-mega-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tp-mega-tab {
+  position: relative;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tp-deep-blue);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tp-mega-tab:hover {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--tp-african-green);
+}
+
+.tp-mega-tab.is-active {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(31, 122, 82, 0.2);
+  color: var(--tp-african-green);
+  box-shadow: 0 6px 16px rgba(27, 59, 111, 0.08);
+}
+
+.tp-mega-tab-accent {
+  color: var(--tp-terracotta);
+  background: rgba(200, 75, 49, 0.08);
+  border-color: rgba(200, 75, 49, 0.16);
+}
+
+.tp-mega-tab-accent:hover {
+  background: var(--tp-terracotta);
+  border-color: var(--tp-terracotta);
+  color: #ffffff;
+}
+
+/* ---------------------------------- */
+/* 7. Mega Menu Body (Frosted Category Cards + Featured Card)
+/* ---------------------------------- */
+.tp-mega-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 235px;
+  gap: 16px;
+  padding: 14px 26px 18px;
+  align-items: start;
+}
+
+.tp-mega-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tp-mega-primary-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tp-mega-primary-row.is-hidden {
+  display: none;
+}
+
+.tp-mega-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+
+.tp-mega-group {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 13px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 18px rgba(27, 59, 111, 0.04);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tp-mega-group:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 10px 22px rgba(27, 59, 111, 0.08);
+}
+
+.tp-mega-group.is-hidden {
+  display: none;
+}
+
+.tp-mega-group-title {
+  margin: 0 0 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(27, 59, 111, 0.08);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--tp-deep-blue);
+}
+
+.tp-mega-group-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.tp-mega-group-title a:hover {
+  color: var(--tp-terracotta);
+}
+
+.tp-mega-links {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tp-mega-links-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+}
+
+.tp-mega-links li a {
+  display: inline-flex;
   align-items: center;
-  flex: 1 1 auto;
-  justify-content: center; /* Align menu to the center */
-}
-.tp-nav-menu li {
-  position: relative;
-}
-.tp-nav-menu li a {
-  display: block;
-  padding: 15px 20px;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--tp-muted);
   text-decoration: none;
-  color: var(--text-on-dark);
-  font-weight: 700;
-  font-size: 1rem;
-  position: relative;
-  transition: color 0.3s ease;
+  line-height: 1.32;
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
-/*
- * DESKTOP FIX: Changed '.tp-nav-menu li a' to '.tp-nav-menu > li > a'
- * This now *only* targets the top-level links, not the dropdown links.
- */
-.tp-main-nav .tp-nav-menu > li > a {
-  color: var(--bg-white);
-}
-.tp-nav-menu li a:hover,
-.tp-nav-menu li a.tp-active-link {
-  color: var(--bg-white);
-}
-.tp-arrow-span {
-  color: var(--brand-red);
-  font-size: 0.8em;
-  margin-left: 4px;
-  transition: color 0.3s ease;
-}
-.tp-main-nav .tp-arrow-span {
-  color: var(--bg-white);
-}
-.tp-nav-menu li a::after {
-  content: "";
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 2px;
-  background: var(--brand-red);
-  transition: width 0.3s ease-out;
-}
-.tp-main-nav .tp-nav-menu > li > a::after {
-  background: var(--bg-white); /* White underline */
-}
-.tp-nav-menu li a:hover::after,
-.tp-nav-menu li a.tp-active-link::after {
-  width: 50%;
-}
-
-/* --- Dropdown Menu --- */
-.tp-dropdown .tp-dropdown-menu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background: var(--bg-white);
-  list-style: none;
-  padding: 10px 0;
-  margin: 0;
-  min-width: 220px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  border-radius: 8px;
-  border-top: 3px solid var(--brand-red);
-  animation: fadeIn 0.3s ease;
-  z-index: 1002; /* UPDATED: Highest z-index */
-}
-.tp-dropdown:hover .tp-dropdown-menu {
-  display: block;
-}
-.tp-dropdown-menu li {
-  width: 100%;
-  color: var(--text-dark);
-}
-.tp-dropdown-menu li a {
-  padding: 12px 20px;
+.tp-mega-links li a:hover,
+.tp-mega-links li a.tp-active-link {
+  color: var(--tp-african-green);
   font-weight: 600;
-  color: var(--text-dark);
-}
-.tp-dropdown-menu li a::after {
-  display: none;
-}
-.tp-dropdown-menu li a:hover {
-  background: var(--bg-light);
-  color: var(--brand-red);
+  transform: translateX(3px);
 }
 
-/* --- Search Module (Desktop) --- */
-.tp-search-desktop-wrapper {
-  flex: 0 0 auto; /* Don't shrink */
-  max-width: 300px;
-  margin-left: 20px;
+/* Collapsible Category Cards */
+.tp-mega-collapsible {
+  padding: 0;
+  overflow: hidden;
 }
-.tp-search-module {
-  position: relative;
-  width: auto;
+
+.tp-mega-collapsible.is-open {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(31, 122, 82, 0.22);
 }
-.tp-search-input {
+
+.tp-cat-toggle {
   width: 100%;
-  padding: 10px 40px 10px 15px;
-  border: 1px solid var(--border-color-dark);
-  border-radius: 50px;
-  font-size: 0.9rem;
-  background: #333;
-  color: var(--text-on-dark);
-  transition: all 0.3s ease;
-}
-.tp-search-input::placeholder {
-  color: #999;
-}
-.tp-search-input:focus {
-  background: var(--bg-white);
-  border-color: var(--brand-red);
-  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.2);
-  outline: none;
-  color: var(--text-dark);
-}
-.tp-search-button {
-  position: absolute;
-  right: 5px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: var(--brand-red);
-  color: white;
-  border: none;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-.tp-search-button:hover {
-  background: var(--brand-red-dark);
-}
-
-/* --- Search Dropdown --- */
-.tp-search-results-dropdown {
-  border-radius: 8px;
-  max-height: 300px;
-  overflow-y: auto;
-  background-color: #fff;
-  position: absolute;
-  width: 100%;
-  top: 110%;
-  z-index: 1002; /* High z-index */
-  display: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-.tp-search-item {
-  padding: 12px 15px;
-  cursor: pointer;
-  border-bottom: 1px solid var(--border-color-light);
-}
-.tp-search-item:last-child {
-  border-bottom: none;
-}
-.tp-search-item:hover {
-  background-color: var(--bg-light);
-}
-.tp-search-cat-result {
-  font-weight: 700;
-  color: var(--brand-red);
-}
-.tp-search-art-result {
-  font-size: 0.95rem;
-  color: var(--text-dark);
-}
-
-/* ---------------------------------- */
-/* 4. Sub Nav (White Floating Layer)
-/* ---------------------------------- */
-.tp-sub-nav {
-  background-color: transparent;
-  border: 1px solid transparent;
-  position: sticky;
-  /* (73px main height + 10px top margin) + 5px gap */
-  top: 88px;
-  z-index: 1000; /* Below main nav */
-  width: 90%;
-  max-width: 900px;
-  margin: 5px auto 10px auto;
-  border-radius: 12px;
-  box-shadow: none;
-  transition: all 0.4s ease-in-out;
-}
-.tp-sub-nav-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  height: 55px;
-  transition: all 0.4s ease-in-out;
-}
-
-.breadcrumb-container {
-  border-bottom-left-radius: 14px;
-  border-bottom-right-radius: 14px;
-  z-index: 10001;
-}
-
-/* --- Module Links (Playful Theme) --- */
-.tp-menu-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  flex-grow: 1;
-  transition: opacity 0.3s ease;
-}
-.tp-menu-row a {
-  padding: 15px 20px;
-  font-size: 1rem;
-  text-decoration: none;
-  color: var(--brand-teal);
-  font-weight: 700;
-  position: relative;
-  transition: color 0.3s ease;
-}
-.tp-menu-row a:hover {
-  color: var(--brand-red);
-}
-.tp-menu-row a::after {
-  content: "";
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-3deg);
-  width: 0;
-  height: 4px;
-  background: var(--brand-pink);
-  transition: width 0.3s ease-out;
-}
-.tp-menu-row a:hover::after {
-  width: 60%;
-}
-
-/* --- "Categories" Toggle Button --- */
-.tp-menu-toggle {
-  display: block;
-  background: none;
-  color: var(--text-dark);
+  gap: 8px;
+  padding: 9px 12px;
+  background: transparent;
   border: none;
-  padding: 12px 16px;
-  font-size: 1.1rem;
-  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
   font-weight: 700;
-  text-align: center;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  flex-shrink: 0;
-}
-.tp-menu-toggle:hover {
-  color: var(--brand-red);
-  background: var(--bg-light);
-}
-.tp-sub-nav.discarded .tp-menu-toggle {
-  color: var(--text-on-dark);
-}
-.tp-sub-nav.discarded .tp-menu-row a {
-  color: var(--text-on-dark);
-}
-.tp-sub-nav.discarded .tp-menu-toggle:hover {
-  color: var(--brand-red);
-  background: rgba(255, 255, 255, 0.1);
-}
-.tp-sub-nav.discarded .tp-menu-row a:hover {
-  color: var(--bg-white);
+  color: var(--tp-deep-blue);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-/* --- Protruding Toggle Button --- */
-.tp-sub-nav-toggle {
-  display: none;
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translate(-50%, 100%);
-  background: var(--bg-white);
-  border: 1px solid #eee;
-  border-top: none;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-  border-radius: 0 0 12px 12px;
-  width: 100px;
-  height: 30px;
-  cursor: pointer;
-  z-index: 2;
-  transition: all 0.3s ease;
+.tp-cat-toggle:hover,
+.tp-mega-collapsible.is-open .tp-cat-toggle {
+  color: var(--tp-african-green);
 }
-.tp-sub-nav-toggle i {
-  color: var(--brand-red);
-  transition: transform 0.3s ease;
+
+.tp-cat-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.tp-sub-nav-toggle.is-expanded i {
+
+.tp-cat-chevron {
+  font-size: 0.68rem;
+  opacity: 0.75;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.tp-mega-collapsible.is-open .tp-cat-chevron {
   transform: rotate(180deg);
 }
 
-/* ---------------------------------- */
-/* 5. Desktop-Only Scroll/Expand Logic
-/* ---------------------------------- */
-@media (min-width: 993px) {
-  .tp-sub-nav {
-    background-color: var(--bg-white);
-    border-color: #eee;
-    margin-top: 10px;
-    /* (73px main + 10px main-top + 10px gap) */
-    top: 93px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12), 0 5px 15px rgba(0, 0, 0, 0.06);
-    transform: translateY(-80%);
-    overflow: visible;
-  }
+.tp-cat-panel {
+  padding: 0 12px 10px;
+  border-top: 1px solid rgba(27, 59, 111, 0.08);
+  padding-top: 7px;
+}
 
-  .tp-sub-nav .tp-menu-row,
-  .tp-sub-nav .tp-menu-toggle {
-    /* Kept visible so links are always accessible */
-    opacity: 1;
-    pointer-events: auto;
-  }
+.tp-cat-view-all a {
+  color: var(--tp-terracotta) !important;
+  font-weight: 700 !important;
+  margin-top: 2px;
+}
 
-  .tp-sub-nav .tp-sub-nav-toggle {
-    display: block;
-  }
+.tp-cat-view-all a:hover {
+  color: var(--tp-african-green) !important;
+}
 
-  .tp-sub-nav.is-expanded {
-    transform: translateY(0);
-  }
-  .tp-sub-nav.is-expanded .tp-menu-row,
-  .tp-sub-nav.is-expanded .tp-menu-toggle {
-    opacity: 1;
-    pointer-events: auto;
-  }
+.tp-ext-icon {
+  font-size: 0.72rem;
+  opacity: 0.75;
 }
 
 /* ---------------------------------- */
-/* 6. Sidebar (Categories Flyout)
+/* 8. Right-Hand Frosted Featured Card
 /* ---------------------------------- */
-.tp-sidebar {
-  width: 300px;
-  height: 100vh;
-  background-color: var(--bg-white);
-  color: var(--text-dark);
-  position: fixed;
+.tp-mega-featured {
+  position: sticky;
   top: 0;
-  left: -300px;
-  display: flex;
-  flex-direction: column;
-  transition: left 300ms ease-in-out;
-  z-index: 2000;
-  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
-  overflow-y: auto;
 }
-.tp-sidebar.tp-open {
-  left: 0;
+
+.tp-featured-card {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 11px;
+  box-shadow: 0 14px 34px rgba(27, 59, 111, 0.1);
 }
-.tp-sidebar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 15px;
-  border-bottom: 1px solid var(--border-color-light);
-}
-.tp-sidebar-title {
-  font-family: "florania", sans-serif;
-  color: var(--brand-red);
-  font-size: 1.8rem;
-  margin: 0;
-}
-.tp-close-btn {
-  background: none;
-  color: var(--text-light);
-  border: none;
-  font-size: 2rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-.tp-close-btn:hover {
-  color: var(--brand-red);
-  transform: rotate(90deg);
-}
-.tp-sidebar-menu {
-  flex: 1;
-}
-.tp-sidebar-menu > ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.tp-sidebar-menu > ul > li {
+
+.tp-featured-media {
   position: relative;
-  border-bottom: 1px solid var(--border-color-light);
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--tp-warm-cream);
+  aspect-ratio: 16 / 10;
+  margin-bottom: 9px;
 }
-.tp-sidebar-menu > ul > li > a {
+
+.tp-featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  padding: 15px 20px;
-  color: var(--text-dark);
-  text-decoration: none;
+  transition: transform 0.35s ease;
+}
+
+.tp-featured-card:hover .tp-featured-media img {
+  transform: scale(1.03);
+}
+
+.tp-featured-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  background: var(--tp-golden-yellow);
+  color: var(--tp-deep-blue);
+  font-size: 0.64rem;
   font-weight: 700;
-  font-size: 1.1rem;
-  transition: all 0.3s ease;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(27, 59, 111, 0.16);
 }
-.tp-sidebar-menu > ul > li > a:hover {
-  background: var(--bg-light);
-  color: var(--brand-red);
-  padding-left: 25px;
+
+.tp-featured-badge-inline {
+  position: static;
+  display: inline-block;
+  margin-bottom: 8px;
 }
-.tp-sidebar-arrow {
-  float: right;
-  color: var(--text-light);
-  font-size: 1.2rem;
-  transition: transform 0.3s ease;
+
+.tp-featured-title {
+  margin: 0 0 2px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tp-deep-blue);
 }
-.tp-sidebar-menu > ul > li:hover > a > .tp-sidebar-arrow {
-  transform: rotate(90deg);
-  color: var(--brand-red);
-}
-.tp-sidebar-menu > ul > li > ul {
-  display: none;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  background-color: var(--bg-light);
-}
-.tp-sidebar-menu > ul > li:hover > ul {
-  display: block;
-}
-.tp-sidebar-menu > ul > li > ul::before {
-  display: none;
-}
-.tp-sidebar-menu > ul > li > ul > li {
-  border-top: 1px dotted #ddd;
-}
-.tp-sidebar-menu > ul > li > ul > li > a {
+
+.tp-featured-meta {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
   font-weight: 600;
-  font-size: 1rem;
-  padding: 12px 20px 12px 35px;
-  color: var(--text-light);
+  color: var(--tp-muted);
+}
+
+.tp-featured-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--tp-terracotta);
+  color: var(--tp-warm-cream);
   text-decoration: none;
-  display: block;
-  transition: all 0.3s ease;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(200, 75, 49, 0.24);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
-.tp-sidebar-menu > ul > li > ul > li > a:hover {
-  color: var(--brand-red);
-  background: var(--bg-white);
+
+.tp-featured-cta:hover {
+  background: var(--tp-african-green);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.tp-featured-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 7px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--tp-deep-blue);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.tp-featured-secondary:hover {
+  color: var(--tp-terracotta);
 }
 
 /* ---------------------------------- */
-/* 7. Mobile Hamburger & Search
+/* 9. Responsive Breakpoints
 /* ---------------------------------- */
-.tp-hamburger {
-  display: none;
-  cursor: pointer;
-  padding: 10px;
-  z-index: 1001;
-  transition: background-color 0.4s ease, color 0.4s ease;
-}
-.tp-hamburger span {
-  display: block;
-  width: 25px;
-  height: 3px;
-  background-color: var(--text-on-dark);
-  margin: 5px 0;
-  transition: all 0.3s ease;
-}
-.tp-main-nav .tp-hamburger span {
-  background-color: var(--bg-white);
-}
-.tp-hamburger.tp-active span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-.tp-hamburger.tp-active span:nth-child(2) {
-  opacity: 0;
-}
-.tp-hamburger.tp-active span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-.tp-search-mobile-wrapper {
-  display: none;
-}
-.tp-search-desktop-wrapper {
-  display: block;
-}
-
-/* ---------------------------------- */
-/* 8. Responsive Breakpoints
-/* ---------------------------------- */
-
-/* --- Tablet (<= 992px) --- */
 @media screen and (max-width: 992px) {
-  body {
-    padding-top: 0;
-  }
-  .tp-main-nav {
-    width: 100%;
-    top: 0;
-    margin: 0;
-    border-radius: 0;
-    clip-path: none !important;
-    background-image: none !important;
-  }
-  .tp-main-nav {
-    background: var(--brand-black);
-  }
-  .tp-main-nav .tp-logo-text {
-    color: var(--brand-red);
-  } /* Red logo on black */
-
-  /*
-   * MOBILE FIX 1: Added '>' to only target top-level links
-   */
-  .tp-main-nav .tp-nav-menu > li > a {
-    color: var(--text-on-dark);
-  }
-  .tp-main-nav .tp-arrow-span {
-    color: var(--brand-red);
-  }
-  /*
-   * MOBILE FIX 2: Added '>' to only target top-level link underlines
-   */
-  .tp-main-nav .tp-nav-menu > li > a::after {
-    background: var(--brand-red);
-  }
-  .tp-main-nav::before {
-    display: none; /* Disable pseudo-element on mobile */
+  .tp-top-logo-header {
+    padding: 14px 18px;
+    min-height: 68px;
   }
 
-  .tp-nav-menu {
-    display: none;
+  .tp-logo-text {
+    font-size: 1.7rem;
+  }
+
+  .tp-floating-menu-btn {
+    top: 12px;
+    right: 16px;
+    height: 42px;
+    padding: 0 15px;
+  }
+
+  .tp-mega-menu {
+    top: 66px;
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 80px);
+    border-radius: 20px;
+  }
+
+  .tp-mega-utility {
+    padding: 10px 20px;
     flex-direction: column;
-    width: 100%;
-    background: var(--brand-black);
-    position: absolute;
-    top: 100%;
-    left: 0;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
-    animation: fadeIn 0.3s ease;
-    border-radius: 0 0 8px 8px;
-  }
-  .tp-nav-menu.tp-active {
-    display: flex;
-  }
-  .tp-nav-menu li {
-    width: 100%;
-    text-align: center;
-    border-top: 1px solid var(--border-color-dark);
-  }
-  .tp-nav-menu li a::after {
-    bottom: 10px;
-  }
-  .tp-dropdown-menu {
-    position: relative;
-    width: 100%;
-    box-shadow: none;
-    border-top: none;
-    border-radius: 0;
-    background: #333;
-    color: var(--brand-black); /* MOBILE FIX 3: Corrected parent color */
-  }
-  .tp-dropdown-menu li a {
-    color: var(--brand-black); /* MOBILE FIX 4: Corrected link color */
-  }
-  .tp-dropdown-menu li a:hover {
-    background: #444;
-    color: var(--bg-white);
+    align-items: flex-start;
+    gap: 6px;
+    border-radius: 20px 20px 0 0;
   }
 
-  .tp-hamburger {
-    display: block;
+  .tp-mega-header {
+    padding: 14px 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tp-mega-search-form {
     order: 3;
-  }
-  .tp-main-nav .tp-hamburger span {
-    background-color: var(--text-on-dark);
-  }
-
-  .tp-search-desktop-wrapper {
-    display: none;
-  }
-  .tp-search-mobile-wrapper {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    border-top: 1px solid var(--border-color-dark);
-  }
-  .tp-search-mobile-wrapper .tp-search-input {
-    background: #444;
+    flex: 1 1 100%;
+    max-width: 100%;
   }
 
-  .tp-nav-logo {
-    order: 1;
+  .tp-mega-tabs {
+    padding: 6px 20px 12px;
+    gap: 8px;
   }
 
-  .tp-sub-nav {
-    width: 100%;
-    top: 73px;
-    margin: 0;
-    border-radius: 0;
+  .tp-mega-body {
+    grid-template-columns: 1fr;
+    padding: 18px 20px 22px;
+    gap: 20px;
   }
-  .tp-sub-nav {
-    width: 100%;
-    margin-top: 0;
-    top: 73px;
-    border-radius: 0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transform: translateY(0);
+
+  .tp-mega-primary-row {
+    grid-template-columns: 1fr;
   }
-  .tp-sub-nav.discarded .tp-menu-toggle {
-    color: var(--bg-white);
-  }
-  .tp-sub-nav.discarded .tp-menu-row a {
-    color: var(--bg-white);
-  }
-  .tp-sub-nav-toggle {
-    display: none !important;
+
+  .tp-mega-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 }
 
-/* --- Mobile (<= 768px) --- */
-/* --- Mobile (<= 768px) --- */
-@media screen and (max-width: 768px) {
-  .tp-sub-nav {
-    top: 0;
-    position: relative;
+@media screen and (max-width: 576px) {
+  .tp-logo-text {
+    font-size: 1.5rem;
   }
 
-  /* UPDATED: Now space-between and relative */
-  .tp-sub-nav-content {
-    justify-content: space-between;
-    position: relative; /* For dropdown positioning */
-  }
-
-  /* UPDATED: Style .tp-menu-row as a dropdown */
-  .tp-menu-row {
-    display: none; /* Still hidden by default */
-    position: absolute;
-    top: 100%;
-    right: 0;
-    background: var(--bg-white);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-    border-radius: 0 0 8px 8px;
-    min-width: 200px;
-    z-index: 1001; /* Above sub-nav content */
-    border-top: 2px solid var(--brand-red);
-    flex-direction: column; /* Stack links vertically */
-    align-items: stretch; /* Make links full-width */
-    padding: 5px 0;
-  }
-
-  /* NEW: Show dropdown when active */
-  .tp-menu-row.tp-active {
-    display: flex;
-    animation: fadeIn 0.3s ease;
-  }
-
-  /* NEW: Style links inside the dropdown */
-  .tp-menu-row a {
-    padding: 12px 20px;
-    color: var(--text-dark); /* Ensure text color is dark on white bg */
-    font-weight: 600;
-  }
-  .tp-menu-row a:hover {
-    color: var(--brand-red);
-    background: var(--bg-light);
-  }
-  .tp-menu-row a::after {
-    display: none; /* Remove playful underline in dropdown */
-  }
-
-  /* UPDATED: Make .tp-menu-toggle auto-width */
-  .tp-menu-toggle {
-    display: block;
-    width: auto; /* No longer 100% */
-    margin-right: 0;
-  }
-
-  /* NEW: Make new toggle visible */
-  .tp-mobile-links-toggle {
-    display: block;
-  }
-
-  .tp-sidebar {
-    width: 100%;
-    left: -100%;
-  }
-
-  .breadcrumb-container {
+  .tp-floating-menu-btn .tp-btn-label {
     display: none;
   }
 
-  .tp-main-nav {
-    background-color: var(--brand-black);
+  .tp-floating-menu-btn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .tp-mega-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .tp-mega-icon-link span {
+    display: none;
   }
 }
-/* --- New Mobile Links Toggle --- */
-.tp-mobile-links-toggle {
-  display: block; /* Hidden by default */
-  background: none;
-  color: transparent;
-  border: none;
-  padding: 12px 16px;
-  font-size: 1.1rem;
-  cursor: pointer;
-  font-weight: 700;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  flex-shrink: 0;
-}
-.tp-mobile-links-toggle:hover {
-  color: var(--brand-red);
-  background: var(--bg-light);
-}
-.tp-mobile-links-toggle.tp-active {
-  color: var(--brand-red);
-  background: var(--bg-light);
-}
-
-/* Style when not scrolled (matches .tp-menu-toggle) */
-.tp-sub-nav.discarded .tp-mobile-links-toggle {
-  color: var(--brand-red);
-}
-.tp-sub-nav.discarded .tp-mobile-links-toggle:hover {
-  color: var(--brand-red);
-  background: rgba(255, 255, 255, 0.1);
-}
-.tp-sub-nav.discarded .tp-mobile-links-toggle.tp-active {
-  color: var(--brand-red);
-  background: rgba(255, 255, 255, 0.1);
-}
-

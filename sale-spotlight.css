@@ -1,14 +1,18 @@
 /* =====================================================
-   Spotlight Flash Sale Banner (Homepage)
+   Spotlight Flash Sale Banner (Homepage — Soft Studio Theme)
    ===================================================== */
 .sale-spotlight-section {
-    background: linear-gradient(135deg, #FFD700 0%, #FFBA00 100%);
-    border-radius: 24px;
-    max-width: 1160px;
+    background:
+        radial-gradient(circle at 86% 18%, rgba(200, 75, 49, 0.14) 0%, rgba(200, 75, 49, 0) 44%),
+        radial-gradient(circle at 12% 84%, rgba(31, 122, 82, 0.1) 0%, rgba(31, 122, 82, 0) 44%),
+        linear-gradient(135deg, #FFF5DB 0%, #F8DF9D 54%, #E5A93B 100%);
+    border-radius: 26px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 40px 50px;
+    padding: 40px 46px;
     position: relative;
-    box-shadow: 0 20px 60px rgba(255, 185, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 22px 54px rgba(27, 59, 111, 0.14);
     overflow: visible;
 }
 
@@ -19,14 +23,14 @@
     inset: 0;
     display: flex;
     align-items: center;
-    font-size: 8rem;
+    font-size: 7.5rem;
     font-weight: 900;
-    color: rgba(255,255,255,0.18);
+    color: rgba(255, 255, 255, 0.34);
     letter-spacing: 2rem;
     overflow: hidden;
     pointer-events: none;
     white-space: nowrap;
-    border-radius: 24px;
+    border-radius: 26px;
     padding: 0 30px;
 }
 
@@ -41,62 +45,63 @@
 
 /* LEFT: Text info */
 .sale-info-col {
-    color: #111;
+    color: #18263B;
 }
 .sale-info-label {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 800;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    color: #7a5b00;
+    color: #1B3B6F;
     margin-bottom: 8px;
 }
 .sale-info-headline {
-    font-size: 3rem;
-    font-weight: 900;
+    font-family: 'florania', sans-serif;
+    font-size: 3.1rem;
+    font-weight: 700;
     line-height: 1.0;
     margin-bottom: 12px;
-    color: #111;
+    color: #1B3B6F;
 }
 .sale-info-badge {
     display: inline-block;
-    background: #e60000;
-    color: #fff;
-    font-size: 1.1rem;
+    background: #C84B31;
+    color: #FAF6EF;
+    font-size: 1rem;
     font-weight: 800;
     padding: 6px 18px;
-    border-radius: 50px;
+    border-radius: 999px;
     transform: rotate(-2deg);
-    box-shadow: 0 6px 18px rgba(230, 0, 0, 0.45);
+    box-shadow: 0 8px 20px rgba(200, 75, 49, 0.34);
     margin-bottom: 16px;
 }
 .sale-info-desc {
-    font-size: 1rem;
-    color: #333;
-    font-weight: 600;
+    font-size: 0.98rem;
+    color: #1B3B6F;
+    opacity: 0.86;
+    font-weight: 500;
     margin-bottom: 24px;
     line-height: 1.6;
 }
 .sale-info-btn {
     display: inline-block;
-    background: #111;
-    color: #fff;
-    padding: 13px 32px;
-    border-radius: 50px;
-    font-weight: 800;
-    font-size: 0.95rem;
+    background: #1B3B6F;
+    color: #FAF6EF;
+    padding: 13px 30px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
     text-transform: uppercase;
     text-decoration: none;
-    letter-spacing: 1px;
-    transition: all 0.3s;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    letter-spacing: 0.8px;
+    transition: transform 0.22s ease, background-color 0.22s ease;
+    box-shadow: 0 10px 24px rgba(27, 59, 111, 0.24);
 }
 .sale-info-btn:hover {
-    background: #fff;
-    color: #111;
-    transform: translateY(-3px);
+    background: #1F7A52;
+    color: #ffffff;
+    transform: translateY(-2px);
     text-decoration: none;
-    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
 }
 
 /* RIGHT: Product spotlight slider */
@@ -153,21 +158,21 @@
 }
 
 .sale-spotlight-name {
-    font-size: 1.5rem;
+    font-size: 1.38rem;
     font-weight: 800;
-    color: #111;
-    margin-top: 18px;
+    color: #1B3B6F;
+    margin-top: 16px;
     margin-bottom: 6px;
     line-height: 1.2;
 }
 .sale-spotlight-price {
-    font-size: 1.8rem;
+    font-size: 1.65rem;
     font-weight: 900;
-    color: #e60000;
+    color: #C84B31;
 }
 .sale-spotlight-was {
-    font-size: 1rem;
-    color: #555;
+    font-size: 0.95rem;
+    color: #52637A;
     text-decoration: line-through;
     margin-right: 8px;
 }
@@ -178,25 +183,25 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: #111;
-    color: #fff;
-    border: none;
-    font-size: 1.1rem;
+    background: rgba(250, 246, 239, 0.94);
+    color: #1B3B6F;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-    transition: background 0.25s, box-shadow 0.25s, transform 0.25s;
+    box-shadow: 0 8px 20px rgba(27, 59, 111, 0.16);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     z-index: 20;
 }
 .sale-nav-btn:hover {
-    background: #e60000;
-    transform: translateY(-50%) scale(1.12);
-    box-shadow: 0 10px 25px rgba(230,0,0,0.4);
+    background: #C84B31;
+    color: #FAF6EF;
+    transform: translateY(-50%) scale(1.08);
 }
 .sale-nav-prev { left: 0; }
 .sale-nav-next { right: 0; }
@@ -331,6 +336,12 @@
         max-width: 100%;
         width: 100%;
         object-fit: contain;
+        filter: none;
+        animation: none;
+    }
+
+    .sale-spotlight-slide:hover .sale-spotlight-img {
+        filter: none;
     }
 
     .sale-nav-btn {

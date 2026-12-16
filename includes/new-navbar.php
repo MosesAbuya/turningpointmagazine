@@ -1,279 +1,391 @@
 <?php
-include_once('connection2.php'); 
+include_once('connection2.php');
+
+$baseUrl = defined('BASE_URL') ? BASE_URL : '/turningpoint/';
+
+$pdo_nav = connect();
+$categories_nav = [];
+$subcategories_by_cat = [];
+$latest_edition = null;
+
+try {
+    $categoriesStmt = $pdo_nav->query("SELECT id, name FROM categories ORDER BY id ASC");
+    $categories_nav = $categoriesStmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $subStmt = $pdo_nav->query("SELECT id, category_id, name FROM sub_category ORDER BY id ASC");
+    foreach ($subStmt->fetchAll(PDO::FETCH_ASSOC) as $sub) {
+        $subcategories_by_cat[$sub['category_id']][] = $sub;
+    }
+} catch (PDOException $e) {
+    // Fail gracefully if categories table is unavailable
+}
+
+try {
+    $edStmt = $pdo_nav->query("SELECT id, front_page_image, edition_name, price FROM editions ORDER BY id DESC LIMIT 1");
+    $latest_edition = $edStmt->fetch(PDO::FETCH_ASSOC) ?: null;
+} catch (PDOException $e) {
+    $latest_edition = null;
+}
+
+closeConnection($pdo_nav);
 ?>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
-
-<link rel="stylesheet" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>includes/new-navbar.css">
+<link rel="stylesheet" href="<?= $baseUrl ?>includes/new-navbar.css?v=<?= @filemtime(__DIR__ . '/new-navbar.css') ?: '2' ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<!-- Non-sticky LHS Logo Header (scrolls away naturally) -->
+<header class="tp-top-logo-header" id="tp-top-logo-header">
+    <div class="tp-nav-logo">
+        <a href="<?= $baseUrl ?>" aria-label="Turning Point Home">
+            <h1 class="tp-logo-text">Turning Point</h1>
+        </a>
+    </div>
+</header>
 
-<nav class="tp-main-nav" id="tp-main-nav">
-    <div class="tp-main-nav-content">
-        <div class="tp-nav-logo">
-            <a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>">
-                <h1 class="tp-logo-text">Turning Point</h1>
+<!-- Sticky Floating RHS Mega Menu Trigger -->
+<button
+    type="button"
+    class="tp-floating-menu-btn"
+    id="tp-mega-toggle-btn"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="tp-mega-menu"
+>
+    <span class="tp-btn-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </span>
+    <span class="tp-btn-label">Menu</span>
+</button>
+
+<!-- Mega Menu Backdrop -->
+<div class="tp-mega-backdrop" id="tp-mega-backdrop" aria-hidden="true"></div>
+
+<!-- Mega Menu Panel -->
+<nav class="tp-mega-menu" id="tp-mega-menu" aria-label="Primary Navigation" aria-hidden="true">
+    <!-- Top Utility Strip -->
+    <div class="tp-mega-utility">
+        <div class="tp-mega-utility-left">
+            <span>Africa's News &amp; Culture &middot; Amplifying Grassroots Voices</span>
+        </div>
+        <div class="tp-mega-utility-links">
+            <a href="<?= $baseUrl ?>directories">Directories</a>
+            <a href="<?= $baseUrl ?>spotlight">Spotlight</a>
+            <a href="<?= $baseUrl ?>awards">Awards</a>
+            <a href="<?= $baseUrl ?>contact">Contact</a>
+            <a href="<?= $baseUrl ?>#subscribe" class="tp-mega-close-trigger">Subscribe</a>
+        </div>
+    </div>
+
+    <!-- Header Row: Logo + Search + Actions -->
+    <div class="tp-mega-header">
+        <a href="<?= $baseUrl ?>" class="tp-mega-brand" aria-label="Turning Point Home">
+            <span class="tp-logo-text tp-mega-logo-text">Turning Point</span>
+        </a>
+
+        <form class="tp-mega-search-form" id="tp-mega-search-form" onsubmit="return false;">
+            <input
+                type="search"
+                id="tp-mega-search-input"
+                class="tp-mega-search-input"
+                placeholder="Search articles, categories, stories..."
+                aria-label="Search Turning Point"
+                autocomplete="off"
+            >
+            <button type="submit" class="tp-mega-search-submit" aria-label="Open search">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+
+        <div class="tp-mega-actions">
+            <select
+                class="custom-lang-select tp-mega-lang-select"
+                onchange="setLanguage(this.value)"
+                title="Translate Website"
+                aria-label="Select language"
+            >
+                <option value="en">🇬🇧 EN</option>
+                <option value="fr">🇫🇷 FR</option>
+                <option value="de">🇩🇪 DE</option>
+                <option value="es">🇪🇸 ES</option>
+                <option value="pt">🇵🇹 PT</option>
+                <option value="zh-CN">🇨🇳 ZH</option>
+                <option value="ar">🇸🇦 AR</option>
+                <option value="sw">🇰🇪 SW</option>
+            </select>
+
+            <a href="<?= $baseUrl ?>shop" target="_blank" class="tp-mega-icon-link" title="Shop" aria-label="Turning Point Shop">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Shop</span>
             </a>
         </div>
+    </div>
 
-        <div class="tp-hamburger" id="tp-hamburger-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+    <!-- Tab Bar (Longacres-inspired underline tabs) -->
+    <div class="tp-mega-tabs" role="tablist" aria-label="Menu sections">
+        <button type="button" class="tp-mega-tab is-active" data-tab="all" role="tab" aria-selected="true">All Menu</button>
+        <button type="button" class="tp-mega-tab" data-tab="categories" role="tab" aria-selected="false">Categories</button>
+        <button type="button" class="tp-mega-tab" data-tab="explore" role="tab" aria-selected="false">Magazine &amp; Events</button>
+        <button type="button" class="tp-mega-tab" data-tab="community" role="tab" aria-selected="false">Community</button>
+        <a href="<?= $baseUrl ?>leadership-dinner-2026.php" class="tp-mega-tab tp-mega-tab-accent">Dinner 2026</a>
+        <a href="<?= $baseUrl ?>shop" target="_blank" class="tp-mega-tab tp-mega-tab-accent">Shop</a>
+    </div>
 
-        <ul class="tp-nav-menu" id="tp-main-menu">
-            <li><a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>">Home</a></li>
-            <li><a id="dinner2026" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>leadership-dinner-2026.php">Dinner 2026</a></li>
-            <li><a id="about" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>about">About</a></li>
-            <li><a id="contact" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>contact">Contact</a></li>
-            <li><a id="story" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>story">Contribute</a></li>
-            <li><a id="subscribe" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>#subscribe">Subscribe</a></li>
-            <li><a id="shop" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>shop" target="_blank">Shop</a></li>
-
-            <li class="tp-search-mobile-wrapper">
-                <div style="display: flex; align-items: center; justify-content: center; padding: 10px;">
-                    <button onclick="document.getElementById('tp-search-modal').style.display='flex'; document.getElementById('tp-modal-search-input').focus();" style="border:none; background:none; color:white; font-size:18px; cursor:pointer; padding:5px 10px; display:flex; align-items:center; gap:10px;">
-                        <i class="fas fa-search"></i> Search
-                    </button>
+    <!-- Mega Menu Content Grid -->
+    <div class="tp-mega-body">
+        <div class="tp-mega-left">
+            <div class="tp-mega-primary-row">
+                <!-- Core Pages -->
+                <div class="tp-mega-group tp-mega-group-compact" data-group="explore community">
+                    <h3 class="tp-mega-group-title">Explore</h3>
+                    <ul class="tp-mega-links tp-mega-links-2col">
+                        <li><a href="<?= $baseUrl ?>">Home</a></li>
+                        <li><a id="dinner2026" href="<?= $baseUrl ?>leadership-dinner-2026.php">Dinner 2026</a></li>
+                        <li><a id="directories" href="<?= $baseUrl ?>directories">Directories</a></li>
+                        <li><a id="spotlight" href="<?= $baseUrl ?>spotlight">Spotlight</a></li>
+                        <li><a id="awards" href="<?= $baseUrl ?>awards">Awards</a></li>
+                    </ul>
                 </div>
-            </li>
-        </ul>
-        
-        <div class="tp-mobile-translation-wrapper">
-            <select class="custom-lang-select" onchange="setLanguage(this.value)" onmouseover="this.style.backgroundColor='red'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='white';" title="Translate Website" style="background: transparent; background-color: transparent; border: 1px solid rgba(255,255,255,0.5); color: white; padding: 5px; border-radius: 4px; font-size: 14px; cursor: pointer; outline: none; height: 35px; transition: all 0.3s ease;">
-                <option value="en">🇬🇧 EN</option>
-                <option value="fr">🇫🇷 FR</option>
-                <option value="de">🇩🇪 DE</option>
-                <option value="es">🇪🇸 ES</option>
-                <option value="pt">🇵🇹 PT</option>
-                <option value="zh-CN">🇨🇳 ZH</option>
-                <option value="ar">🇸🇦 AR</option>
-                <option value="sw">🇰🇪 SW</option>
-            </select>
-        </div>
-        
-        <div class="tp-search-desktop-wrapper">
-            <select class="custom-lang-select" onchange="setLanguage(this.value)" onmouseover="this.style.backgroundColor='red'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='white';" title="Translate Website" style="background: transparent; background-color: transparent; border: 1px solid rgba(255,255,255,0.5); color: white; padding: 5px; border-radius: 4px; font-size: 14px; cursor: pointer; outline: none; height: 35px; margin-right: 15px; transition: all 0.3s ease;">
-                <option value="en">🇬🇧 EN</option>
-                <option value="fr">🇫🇷 FR</option>
-                <option value="de">🇩🇪 DE</option>
-                <option value="es">🇪🇸 ES</option>
-                <option value="pt">🇵🇹 PT</option>
-                <option value="zh-CN">🇨🇳 ZH</option>
-                <option value="ar">🇸🇦 AR</option>
-                <option value="sw">🇰🇪 SW</option>
-            </select>
-            
-            <div class="tp-search-module" style="width: auto; flex: 0 0 auto;">
-                <button onclick="document.getElementById('tp-search-modal').style.display='flex'; document.getElementById('tp-modal-search-input').focus();" class="tp-search-button" style="position: relative !important; top: auto !important; right: auto !important; transform: none !important; border:none; background:none; color:white; font-size:20px; cursor:pointer; padding:5px 10px;"><i class="fas fa-search"></i></button>
+
+                <!-- Community & Actions -->
+                <div class="tp-mega-group tp-mega-group-compact" data-group="community">
+                    <h3 class="tp-mega-group-title">Turning Point</h3>
+                    <ul class="tp-mega-links tp-mega-links-2col">
+                        <li><a id="about" href="<?= $baseUrl ?>about">About</a></li>
+                        <li><a id="story" href="<?= $baseUrl ?>story">Contribute</a></li>
+                        <li><a id="subscribe" href="<?= $baseUrl ?>#subscribe" class="tp-mega-close-trigger">Subscribe</a></li>
+                        <li><a id="contact" href="<?= $baseUrl ?>contact">Contact</a></li>
+                        <li><a id="shop" href="<?= $baseUrl ?>shop" target="_blank">Shop <i class="fas fa-external-link-alt tp-ext-icon"></i></a></li>
+                    </ul>
+                </div>
             </div>
+
+            <!-- Dynamic Categories (Collapsed by Default: 2 Subcategories + View All on Open) -->
+            <?php if (!empty($categories_nav)): ?>
+                <div class="tp-mega-columns">
+                    <?php foreach ($categories_nav as $cat): ?>
+                        <?php
+                        $subs = $subcategories_by_cat[$cat['id']] ?? [];
+                        $previewSubs = array_slice($subs, 0, 2);
+                        $catUrl = $baseUrl . 'category/' . generate_slug($cat['name']);
+                        ?>
+                        <div class="tp-mega-group tp-mega-collapsible" data-group="categories">
+                            <button type="button" class="tp-cat-toggle" aria-expanded="false">
+                                <span class="tp-cat-name"><?= htmlspecialchars($cat['name']) ?></span>
+                                <i class="fas fa-chevron-down tp-cat-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="tp-cat-panel" hidden>
+                                <ul class="tp-mega-links">
+                                    <?php foreach ($previewSubs as $sub): ?>
+                                        <li>
+                                            <a href="<?= $catUrl ?>?sub_category_id=<?= htmlspecialchars($sub['id']) ?>">
+                                                <?= htmlspecialchars($sub['name']) ?>
+                                            </a>
+                                        </li>
+                                    <?php endforeach; ?>
+                                    <li class="tp-cat-view-all">
+                                        <a href="<?= $catUrl ?>">
+                                            View all <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
+
+        <!-- Right-hand Featured Promo Card (matches inspiration) -->
+        <aside class="tp-mega-featured">
+            <?php if ($latest_edition): ?>
+                <div class="tp-featured-card">
+                    <div class="tp-featured-media">
+                        <span class="tp-featured-badge">LATEST ISSUE</span>
+                        <a href="<?= $baseUrl ?>edition/<?= generate_slug($latest_edition['edition_name']) ?>" target="_blank">
+                            <img
+                                loading="lazy"
+                                src="<?= $baseUrl ?>admin/<?= htmlspecialchars($latest_edition['front_page_image']) ?>"
+                                alt="<?= htmlspecialchars($latest_edition['edition_name']) ?>"
+                            >
+                        </a>
+                    </div>
+                    <div class="tp-featured-info">
+                        <p class="tp-featured-title"><?= htmlspecialchars($latest_edition['edition_name']) ?></p>
+                        <?php if (!empty($latest_edition['price'])): ?>
+                            <p class="tp-featured-meta">KES <?= htmlspecialchars(number_format((float)$latest_edition['price'])) ?></p>
+                        <?php endif; ?>
+                        <a
+                            href="<?= $baseUrl ?>shop/index.php?edition_id=<?= htmlspecialchars($latest_edition['id']) ?>"
+                            class="tp-featured-cta"
+                        >
+                            <i class="fas fa-shopping-cart"></i> Order Print Copy
+                        </a>
+                        <a
+                            href="<?= $baseUrl ?>edition/<?= generate_slug($latest_edition['edition_name']) ?>"
+                            target="_blank"
+                            class="tp-featured-secondary"
+                        >
+                            Read Digital Edition <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            <?php else: ?>
+                <div class="tp-featured-card">
+                    <div class="tp-featured-info">
+                        <span class="tp-featured-badge tp-featured-badge-inline">FEATURED EVENT</span>
+                        <p class="tp-featured-title">Leadership Dinner 2026</p>
+                        <p class="tp-featured-meta">Join changemakers, leaders &amp; storytellers across Africa.</p>
+                        <a href="<?= $baseUrl ?>leadership-dinner-2026.php" class="tp-featured-cta">
+                            Explore Event <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </aside>
     </div>
 </nav>
 
-<style>
-.tp-mobile-translation-wrapper {
-    display: none;
-    margin-left: auto;
-    margin-right: 20px;
-}
-.tp-search-desktop-wrapper {
-    display: flex; 
-    align-items: center; 
-    max-width: 400px; 
-    margin-left: 30px;
-}
-
-@media (max-width: 992px) {
-    .tp-search-desktop-wrapper {
-        display: none !important;
-    }
-    .tp-mobile-translation-wrapper {
-        display: block !important;
-        order: 2;
-        margin-right: 10px !important;
-    }
-    .tp-hamburger {
-        margin-left: 0 !important;
-    }
-    .tp-main-nav-content {
-        flex-wrap: nowrap !important;
-        padding: 0 10px !important;
-    }
-    .tp-nav-logo {
-        padding-right: 10px !important;
-        min-width: auto !important;
-    }
-    .tp-logo-text {
-        font-size: 1.6rem !important;
-    }
-}
-</style>
-
-<div class="tp-sub-nav" id="tp-sub-nav">
-    <div class="tp-sub-nav-content">
-        <button class="tp-menu-toggle" id="tp-menu-toggle">☰ Categories</button>
-
-        <div class="tp-menu-row" id="tp-mobile-links-menu">
-            <a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>directories">Directories</a>
-            <a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>spotlight">Spotlight</a>
-            <a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>awards">Awards</a>
-        </div>
-
-        <button class="tp-mobile-links-toggle" id="tp-mobile-links-toggle">
-            <i class="fas fa-ellipsis-v"></i>
-        </button>
-
-        <button class="tp-sub-nav-toggle" id="tp-sub-nav-toggle">
-            <i class="fas fa-chevron-down"></i>
-        </button>
-    </div>
-</div>
-
-<div class="tp-sidebar">
-    <?php
-    $pdo_sidebar = connect();
-    try {
-        $categoriesStmt_sidebar = $pdo_sidebar->query("SELECT id, name FROM categories");
-        $categories_sidebar = $categoriesStmt_sidebar->fetchAll(PDO::FETCH_ASSOC);
-        $subcategoriesStmt_sidebar = $pdo_sidebar->prepare("SELECT id, name FROM sub_category WHERE category_id = :category_id");
-    } catch (PDOException $e) {
-        die("Error fetching categories: " . $e->getMessage());
-    }
-    ?>
-    <nav class="tp-sidebar-menu">
-        <div class="tp-sidebar-header">
-            <h2 class="tp-sidebar-title">All Categories</h2>
-            <button class="tp-close-btn">✖</button>
-        </div>
-        <ul>
-            <?php foreach ($categories_sidebar as $category_sidebar): ?>
-            <li>
-                <a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>category/<?= generate_slug($category_sidebar['name']) ?>">
-                    <?= htmlspecialchars($category_sidebar['name']) ?>
-                    <span class="tp-sidebar-arrow">›</span>
-                </a>
-                <?php
-                $subcategoriesStmt_sidebar->execute(['category_id' => $category_sidebar['id']]);
-                $subcategories_sidebar = $subcategoriesStmt_sidebar->fetchAll(PDO::FETCH_ASSOC);
-                if (!empty($subcategories_sidebar)): ?>
-                <ul>
-                    <?php foreach ($subcategories_sidebar as $subcategory_sidebar): ?>
-                    <li>
-                        <a
-                            href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>category/<?= generate_slug($category_sidebar['name']) ?>?sub_category_id=<?= htmlspecialchars($subcategory_sidebar['id']) ?>">
-                            <?= htmlspecialchars($subcategory_sidebar['name']) ?>
-                        </a>
-                    </li>
-                    <?php endforeach; ?>
-                </ul>
-                <?php endif; ?>
-            </li>
-            <?php endforeach; ?>
-        </ul>
-    </nav>
-    <?php
-    closeConnection($pdo_sidebar);
-    ?>
-</div>
-
 <script>
 document.addEventListener("DOMContentLoaded", function() {
+    const toggleBtn = document.getElementById("tp-mega-toggle-btn");
+    const megaMenu = document.getElementById("tp-mega-menu");
+    const backdrop = document.getElementById("tp-mega-backdrop");
+    const btnLabel = toggleBtn ? toggleBtn.querySelector(".tp-btn-label") : null;
+    const tabs = document.querySelectorAll(".tp-mega-tab[data-tab]");
+    const groups = document.querySelectorAll(".tp-mega-group[data-group]");
+    const searchForm = document.getElementById("tp-mega-search-form");
+    const searchInput = document.getElementById("tp-mega-search-input");
 
-    // --- Scroll Behavior ---
-    // --- Scroll Behavior ---
-    const mainNav = document.getElementById('tp-main-nav');
-    const subNav = document.getElementById('tp-sub-nav');
-    const subNavToggle = document.getElementById('tp-sub-nav-toggle');
+    if (!toggleBtn || !megaMenu || !backdrop) return;
 
-    // Removed scroll handler since navbar is permanently sticky
+    function setMenuOpen(isOpen) {
+        megaMenu.classList.toggle("is-open", isOpen);
+        backdrop.classList.toggle("is-open", isOpen);
+        toggleBtn.classList.toggle("is-open", isOpen);
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        toggleBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        megaMenu.setAttribute("aria-hidden", String(!isOpen));
+        if (btnLabel) btnLabel.textContent = isOpen ? "Close" : "Menu";
+        document.body.classList.toggle("tp-mega-open", isOpen);
+    }
 
-    // --- Sub-Nav Toggle Click ---
-    subNavToggle.addEventListener('click', function() {
-        subNav.classList.toggle('is-expanded');
-        this.classList.toggle('is-expanded');
+    toggleBtn.addEventListener("click", function() {
+        setMenuOpen(!megaMenu.classList.contains("is-open"));
     });
 
-    // --- Active Link Highlight ---
-    const navLinks = document.querySelectorAll(".tp-nav-menu li a");
-    const currentPath = window.location.pathname.split('/').pop();
-    navLinks.forEach(link => {
-        const linkPath = link.getAttribute('href').split('/').pop().split('#')[0];
-        if (linkPath === currentPath && currentPath && currentPath !== 'index.php') {
-            link.classList.add("tp-active-link");
+    backdrop.addEventListener("click", function() {
+        setMenuOpen(false);
+    });
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape" && megaMenu.classList.contains("is-open")) {
+            setMenuOpen(false);
+            toggleBtn.focus();
         }
     });
 
-    // --- Mobile Hamburger Toggle ---
-    const hamburger = document.getElementById('tp-hamburger-toggle');
-    const menu = document.getElementById('tp-main-menu');
-    hamburger.addEventListener('click', function() {
-        this.classList.toggle('tp-active');
-        menu.classList.toggle('tp-active');
+    // Close menu on same-page anchor links (e.g. #subscribe)
+    megaMenu.querySelectorAll(".tp-mega-close-trigger").forEach(function(link) {
+        link.addEventListener("click", function() {
+            setMenuOpen(false);
+        });
     });
 
-    // --- Categories Sidebar Toggle ---
-    document.querySelector('.tp-menu-toggle').addEventListener('click', function() {
-        document.querySelector('.tp-sidebar').classList.add('tp-open');
-    });
-    document.querySelector('.tp-close-btn').addEventListener('click', function() {
-        document.querySelector('.tp-sidebar').classList.remove('tp-open');
-    });
+    // Tab filtering
+    tabs.forEach(function(tab) {
+        tab.addEventListener("click", function() {
+            const target = this.getAttribute("data-tab");
+            tabs.forEach(function(t) {
+                t.classList.remove("is-active");
+                t.setAttribute("aria-selected", "false");
+            });
+            this.classList.add("is-active");
+            this.setAttribute("aria-selected", "true");
 
-    // --- Main Nav Dropdown ---
-    document.querySelectorAll('.tp-dropdown').forEach((dropdown) => {
-        dropdown.addEventListener('mouseenter', () => {
-            if (window.innerWidth > 992) {
-                dropdown.querySelector('.tp-dropdown-menu').style.display = 'block';
-            }
-        });
-        dropdown.addEventListener('mouseleave', () => {
-            if (window.innerWidth > 992) {
-                dropdown.querySelector('.tp-dropdown-menu').style.display = 'none';
-            }
-        });
-        dropdown.querySelector('a').addEventListener('click', function(e) {
-            if (window.innerWidth <= 992) {
-                e.preventDefault();
-                const menu = this.nextElementSibling;
-                menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+            groups.forEach(function(group) {
+                const groupKeys = (group.getAttribute("data-group") || "").split(" ");
+                if (target === "all" || groupKeys.includes(target)) {
+                    group.classList.remove("is-hidden");
+                } else {
+                    group.classList.add("is-hidden");
+                }
+            });
+
+            if (primaryRow) {
+                const visiblePrimary = primaryRow.querySelectorAll(".tp-mega-group:not(.is-hidden)").length;
+                primaryRow.classList.toggle("is-hidden", visiblePrimary === 0);
             }
         });
     });
 
+    const primaryRow = megaMenu.querySelector(".tp-mega-primary-row");
 
-    // --- Mobile Sub-Nav Links Toggle ---
-    const mobileLinksToggle = document.getElementById('tp-mobile-links-toggle');
-    const mobileLinksMenu = document.getElementById('tp-mobile-links-menu');
+    // Collapsible category cards (accordion: keeps mega menu compact)
+    const collapsibles = megaMenu.querySelectorAll(".tp-mega-collapsible");
+    collapsibles.forEach(function(card) {
+        const btn = card.querySelector(".tp-cat-toggle");
+        const panel = card.querySelector(".tp-cat-panel");
+        if (!btn || !panel) return;
 
-    if (mobileLinksToggle && mobileLinksMenu) {
-        mobileLinksToggle.addEventListener('click', function(e) {
-            e.stopPropagation(); // Prevent clicks from closing it immediately
-            this.classList.toggle('tp-active');
-            mobileLinksMenu.classList.toggle('tp-active');
+        btn.addEventListener("click", function() {
+            const willOpen = !card.classList.contains("is-open");
+
+            collapsibles.forEach(function(other) {
+                if (other !== card) {
+                    other.classList.remove("is-open");
+                    const ob = other.querySelector(".tp-cat-toggle");
+                    const op = other.querySelector(".tp-cat-panel");
+                    if (ob) ob.setAttribute("aria-expanded", "false");
+                    if (op) op.hidden = true;
+                }
+            });
+
+            card.classList.toggle("is-open", willOpen);
+            btn.setAttribute("aria-expanded", String(willOpen));
+            panel.hidden = !willOpen;
+        });
+    });
+
+    // Highlight active page link
+    const currentPath = window.location.pathname.split("/").pop();
+    if (currentPath && currentPath !== "index.php") {
+        megaMenu.querySelectorAll(".tp-mega-links a, .tp-mega-utility-links a").forEach(function(link) {
+            const href = link.getAttribute("href") || "";
+            const linkPath = href.split("/").pop().split("#")[0].split("?")[0];
+            if (linkPath && linkPath === currentPath) {
+                link.classList.add("tp-active-link");
+            }
         });
     }
 
-    // This document click listener might already exist for search.
-    // If it does, you can just add the logic inside it.
-    // If not, add this:
-    document.addEventListener("click", function(e) {
-        // ... (existing code for search results might be here) ...
-
-        // Add this logic to close the mobile dropdown when clicking outside
-        if (mobileLinksMenu && mobileLinksMenu.classList.contains('tp-active')) {
-            if (!mobileLinksMenu.contains(e.target) && !mobileLinksToggle.contains(e.target)) {
-                mobileLinksMenu.classList.remove('tp-active');
-                mobileLinksToggle.classList.remove('tp-active');
-            }
+    // Bridge mega menu search bar to unified search modal in footer.php
+    function launchSearchModal() {
+        const modal = document.getElementById("tp-search-modal");
+        const modalInput = document.getElementById("tp-modal-search-input");
+        if (!modal || !modalInput) return;
+        const val = searchInput ? searchInput.value.trim() : "";
+        setMenuOpen(false);
+        modal.style.display = "flex";
+        modalInput.value = val;
+        modalInput.focus();
+        if (val.length > 0) {
+            modalInput.dispatchEvent(new Event("input", { bubbles: true }));
         }
-    });
+    }
 
-}); // This is the closing tag of DOMContentLoaded
+    if (searchForm) {
+        searchForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            launchSearchModal();
+        });
+    }
+    if (searchInput) {
+        searchInput.addEventListener("focus", launchSearchModal);
+    }
+});
 </script>
-
-

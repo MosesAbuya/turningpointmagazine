@@ -1,240 +1,347 @@
 <style>
 /* ---
-START: New Dark Footer Style Block
+START: Nivora + Aeline Architectural Footer
+Palette: Deep Blue (#1B3B6F), Terracotta (#C84B31), African Green (#1F7A52),
+         Golden Yellow (#E5A93B), Warm Cream (#FAF6EF)
 --- */
 :root {
-    --brand-red: #ff0000;
-    --brand-teal: #008080;
-    --brand-pink: #E6007E;
-    --brand-gold: #FFD700;
-    --text-dark: #333;
-    --text-light-gray: #555;
-    --bg-off-white: #f8f9fa;
-    --border-light: #eee;
-
-    /* New Dark Palette */
-    --footer-bg-dark-primary: #2b2828;
-    /* Main footer background */
-    --footer-bg-dark-secondary: #1c1c1c;
-    /* Sub-footer background */
-    --footer-text-light: #ccc;
-    /* Main text on dark */
-    --footer-text-muted: #999;
-    /* Copyright text */
+    --tp-terracotta: #C84B31;
+    --tp-deep-blue: #1B3B6F;
+    --tp-deep-blue-dark: #12284C;
+    --tp-african-green: #1F7A52;
+    --tp-golden-yellow: #E5A93B;
+    --tp-warm-cream: #FAF6EF;
 }
 
-/* 1. Main Footer Wrapper */
+footer.footer {
+    padding: 16px 12px 14px;
+    background: transparent;
+}
+
+.tp-footer-shell {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-radius: 30px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 86% 14%, rgba(200, 75, 49, 0.24) 0%, rgba(200, 75, 49, 0) 42%),
+        radial-gradient(circle at 12% 76%, rgba(31, 122, 82, 0.22) 0%, rgba(31, 122, 82, 0) 46%),
+        linear-gradient(160deg, #1B3B6F 0%, #0E2040 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 60px rgba(27, 59, 111, 0.2);
+    box-sizing: border-box;
+}
+
+/* Nivora-style curved top notch banner inside footer */
+.tp-footer-banner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 40px 40px 32px;
+    border-bottom: 1px solid rgba(250, 246, 239, 0.12);
+    flex-wrap: wrap;
+}
+
+.tp-footer-banner-title {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+    font-weight: 800;
+    color: var(--tp-warm-cream);
+    letter-spacing: -0.02em;
+}
+
+.tp-footer-banner-title em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--tp-golden-yellow);
+}
+
+.tp-footer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: var(--tp-warm-cream);
+    color: var(--tp-deep-blue);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tp-footer-cta:hover {
+    background: var(--tp-golden-yellow);
+    color: var(--tp-deep-blue);
+    transform: translateY(-2px);
+}
+
+/* Giant subtle background wordmark */
+.tp-footer-watermark {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.4rem, 11vw, 9.5rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: rgba(250, 246, 239, 0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* 1. Main Footer Grid */
 .footer-main {
-    background-color: var(--footer-bg-dark-primary);
-    /* CHANGED */
-    padding: 60px 20px 40px 20px;
-    border-top: 1px solid #444;
-    /* CHANGED */
+    position: relative;
+    z-index: 2;
+    padding: 40px 40px 36px;
+    box-sizing: border-box;
 }
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 40px;
-    max-width: 1200px;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 32px;
+    max-width: 1240px;
     margin: 0 auto;
 }
 
-/* 2. Footer Columns */
 .footer-column h3 {
-    font-family: 'florania', sans-serif;
-    font-size: 1.8rem;
-    color: #fff;
-    /* CHANGED */
-    margin-top: 0;
-    margin-bottom: 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tp-golden-yellow);
+    margin: 0 0 16px;
 }
 
-/* Column 1: About */
 .footer-about .logo {
     font-family: 'florania', sans-serif;
-    font-size: 2.5rem;
-    color: var(--brand-red);
+    font-size: 2.35rem;
+    color: var(--tp-warm-cream);
     line-height: 1;
     margin: 0;
+    text-transform: none;
+    letter-spacing: 0;
 }
 
 .footer-about .punchline {
-    font-family: 'Caveat', cursive;
-    font-size: 1.5rem;
-    color: var(--brand-pink);
-    margin: 0 0 15px 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--tp-golden-yellow);
+    margin: 6px 0 12px 0;
 }
 
 .footer-about p {
-    font-size: 0.9rem;
-    color: var(--footer-text-light);
-    /* CHANGED */
-    line-height: 1.6;
+    font-size: 0.88rem;
+    color: rgba(250, 246, 239, 0.78);
+    line-height: 1.65;
+    max-width: 360px;
 }
 
-/* Column 2: Links */
 .footer-links .menu {
     list-style: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
 }
 
 .footer-links .menu__item {
-    margin-bottom: 12px;
+    margin: 0;
 }
 
 .footer-links .menu__link {
+    display: inline-block;
     text-decoration: none;
-    color: var(--footer-text-light);
-    /* CHANGED */
+    color: rgba(250, 246, 239, 0.84);
     font-weight: 500;
-    transition: all 0.3s ease;
+    font-size: 0.88rem;
+    transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-links .menu__link:hover {
-    color: var(--brand-red);
-    transform: translateX(5px);
+    color: var(--tp-golden-yellow);
+    transform: translateX(4px);
 }
 
-/* Column 3: Social */
 .footer-social .fsocial-icon {
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 10px;
 }
 
 .footer-social .social-icon__link {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 45px;
-    height: 45px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background-color: #444;
-    /* CHANGED */
-    border: 1px solid #555;
-    /* CHANGED */
-    color: #fff;
-    /* CHANGED */
-    font-size: 1.4rem;
+    background-color: rgba(250, 246, 239, 0.12);
+    border: 1px solid rgba(250, 246, 239, 0.22);
+    color: var(--tp-warm-cream);
+    font-size: 1.05rem;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .footer-social .social-icon__link:hover {
-    background-color: var(--brand-red);
-    color: #fff;
-    transform: translateY(-3px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: var(--tp-terracotta);
+    border-color: var(--tp-terracotta);
+    color: #ffffff;
+    transform: translateY(-2px);
 }
 
 /* 3. Sub-Footer (Copyright Bar) */
 .footer-sub {
-    background-color: var(--footer-bg-dark-secondary);
-    /* CHANGED */
-    color: var(--footer-text-muted);
-    /* CHANGED */
-    padding: 25px 20px;
+    position: relative;
+    z-index: 2;
+    background-color: rgba(9, 21, 44, 0.55);
+    color: rgba(250, 246, 239, 0.72);
+    padding: 18px 28px;
     text-align: center;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(250, 246, 239, 0.1);
+    box-sizing: border-box;
 }
 
 .footer-sub p {
-    margin: 5px 0;
+    margin: 4px 0;
     line-height: 1.5;
 }
 
 .footer-sub a {
-    color: var(--brand-gold);
+    color: var(--tp-golden-yellow);
     text-decoration: none;
     font-weight: 600;
 }
 
 .footer-sub a:hover {
+    color: var(--tp-warm-cream);
     text-decoration: underline;
 }
 
-/* 4. Responsive */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
+    footer.footer {
+        padding: 8px 6px 10px;
+    }
+
+    .tp-footer-shell {
+        border-radius: 22px;
+    }
+
+    .tp-footer-banner {
+        padding: 28px 20px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-main {
+        padding: 28px 20px 24px;
+    }
+
     .footer-grid {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 24px;
     }
 
-    .footer-about,
-    .footer-links,
-    .footer-social {
-        text-align: center;
-    }
-
-    .footer-social .fsocial-icon {
-        justify-content: center;
+    .footer-sub {
+        padding: 16px 14px;
     }
 }
 </style>
 
 <footer class="footer">
+    <div class="tp-footer-shell">
+        <div class="tp-footer-watermark" aria-hidden="true">TURNING POINT</div>
 
-    <div class="footer-main">
-        <div class="footer-grid">
+        <div class="tp-footer-banner">
+            <h2 class="tp-footer-banner-title">Read &amp; Share Stories <em>Transforming Everyday</em></h2>
+            <a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>story" class="tp-footer-cta">
+                <span>Contribute a Story</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
 
-            <div class="footer-column footer-about">
-                <h3 class="logo">Turning Point</h3>
-                <p class="punchline">Transforming Everyday</p>
-                <p>Amplifying grassroots voices and celebrating stories of positive change across Africa.</p>
+        <div class="footer-main">
+            <div class="footer-grid">
+                <div class="footer-column footer-about">
+                    <h3 class="logo">Turning Point</h3>
+                    <p class="punchline">Transforming Everyday</p>
+                    <p>Amplifying grassroots voices and celebrating stories of positive change across Africa.</p>
+                </div>
+
+                <div class="footer-column footer-links">
+                    <h3>Explore</h3>
+                    <ul class="menu">
+                        <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>index.php">Home</a></li>
+                        <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>about.php">About</a></li>
+                        <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>spotlight">Spotlight</a></li>
+                        <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>awards">Awards</a></li>
+                        <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>directories">Directories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-links">
+                    <h3>Publications &amp; Legal</h3>
+                    <ul class="menu">
+                        <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>index.php#tp-collection">Magazine Library</a></li>
+                        <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>shop">Print Shop</a></li>
+                        <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>index.php#subscribe">Subscribe</a></li>
+                        <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>privacy.php">Privacy Policy</a></li>
+                        <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>terms.php">Terms &amp; Conditions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-social">
+                    <h3>Follow Us</h3>
+                    <ul class="fsocial-icon">
+                        <li class="social-icon__item"><a class="social-icon__link" href="https://www.facebook.com/turningpointmag" target="_blank" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a></li>
+                        <li class="social-icon__item"><a class="social-icon__link" href="https://twitter.com/turningpointmag" target="_blank" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a></li>
+                        <li class="social-icon__item"><a class="social-icon__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>contact.php" aria-label="Contact Us">
+                                <i class="fas fa-envelope"></i>
+                            </a></li>
+                    </ul>
+                </div>
             </div>
+        </div>
 
-            <div class="footer-column footer-links">
-                <h3>Quick Links</h3>
-                <ul class="menu">
-                    <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>index.php">Home</a></li>
-                    <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>about.php">About</a></li>
-                    <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>contact.php">Contact</a></li>
-                    <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>index.php#subscribe">Subscribe</a></li>
-                    <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>index.php#tp-collection">Library</a></li>
-                    <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>privacy.php">Privacy Policy</a></li>
-                    <li class="menu__item"><a class="menu__link" href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>terms.php">Terms and Conditions</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-column footer-social">
-                <h3>Follow Us</h3>
-                <ul class="fsocial-icon">
-                    <li class="social-icon__item"><a class="social-icon__link" href="https://www.facebook.com/turningpointmag" target="_blank">
-                            <i class="fab fa-facebook-f" aria-label="Facebook"></i>
-                        </a></li>
-                    <li class="social-icon__item"><a class="social-icon__link" href="https://twitter.com/turningpointmag" target="_blank">
-                            <i class="fab fa-twitter" aria-label="Twitter"></i>
-                        </a></li>
-                    <!--
-                    <li class="social-icon__item"><a class="social-icon__link" href="#">
-                            <ion-icon name="logo-linkedin"></ion-icon>
-                        </a></li>
-                    <li class="social-icon__item"><a class="social-icon__link" href="#">
-                            <ion-icon name="logo-instagram"></ion-icon>
-                        </a></li>
-                    -->
-                </ul>
-            </div>
-
+        <div class="footer-sub">
+            <p>&copy;2024 Copyright Turningpoint &amp; Malshe Media&trade; | All Rights Reserved</p>
+            <p>
+                Malshe Media is a licensed Data Controller <b>(Serial No. 03323, ID: 454-5788-A9FE)</b> under Kenya's Data
+                Protection laws.
+                <a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>about#licencing">Learn More</a>
+            </p>
+            <p><a href="https://www.mmtechpro.co.ke" target="_blank" rel="noopener">2025&copy; Designed By MM Techpro</a></p>
         </div>
     </div>
-
-    <div class="footer-sub">
-        <p>&copy;2024 Copyright Turningpoint & Malshe Media&trade; | All Rights Reserved</p>
-        <p>
-            Malshe Media is a licensed Data Controller <b>(Serial No. 03323, ID: 454-5788-A9FE)</b> under Kenya's Data
-            Protection laws.
-            <a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>about#licencing">Learn More</a>
-        </p>
-        <p><a href="https://www.mmtechpro.co.ke" target="_blank" rel="noopener">2025&copy; Designed By MM Techpro</a>
-        </p>
-    </div>
-
 </footer>
 
 
