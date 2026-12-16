@@ -295,8 +295,10 @@ try {
 
         .tp-hero {
             position: relative;
-            margin: 2px 4px 12px;
-            min-height: calc(100vh - 12px);
+            margin: 4px 6px 12px;
+            height: calc(100vh - 10px);
+            height: calc(100svh - 10px);
+            min-height: 580px;
             border-radius: 22px;
             overflow: hidden;
             background:
@@ -308,7 +310,7 @@ try {
             box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
             padding: 108px 36px 24px;
             box-sizing: border-box;
         }
@@ -406,131 +408,142 @@ try {
             }
         }
 
-        /* Bottom Foreground Grid: Left Copy + 2 CTAs | Center Cue | Right Glass Cards */
+        /* Bottom Foreground Dock: Minimalist Left Lockup | Center Cue | Single Glass Card */
         .tp-hero-bottom {
-            position: relative;
+            position: absolute;
+            left: 34px;
+            right: 34px;
+            bottom: 24px;
             z-index: 4;
             display: grid;
-            grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 0.95fr);
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
             align-items: end;
-            gap: 24px;
+            gap: 20px;
+            pointer-events: none;
+        }
+
+        .tp-hero-bottom > * {
+            pointer-events: auto;
         }
 
         .tp-hero-copy {
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.92);
-            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-            border-radius: 20px;
-            padding: 20px 24px;
-            max-width: 470px;
+            justify-self: start;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            max-width: 420px;
         }
 
         .tp-hero-kicker {
             display: inline-block;
             font-family: 'florania', sans-serif;
-            font-size: 1.35rem;
-            color: var(--brand-red);
+            font-size: 1.25rem;
+            color: var(--tp-terracotta);
             margin-bottom: 2px;
         }
 
         .tp-hero-title {
-            margin: 0 0 8px;
-            font-size: clamp(1.55rem, 2.5vw, 2.25rem);
-            font-weight: 700;
-            line-height: 1.12;
-            color: #111827;
-            letter-spacing: -0.02em;
+            margin: 0 0 14px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--tp-deep-blue);
+            letter-spacing: -0.025em;
         }
 
-        .tp-hero-desc {
-            margin: 0 0 18px;
-            font-size: 0.9rem;
-            line-height: 1.55;
-            color: #4b5563;
+        .tp-hero-title em {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 600;
+            color: var(--tp-terracotta);
         }
 
         .tp-hero-actions {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .tp-hero-btn-primary {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 7px 8px 7px 20px;
+            padding: 6px 7px 6px 18px;
             border-radius: 999px;
-            background: #1a1a1a;
-            color: #ffffff;
+            background: var(--tp-deep-blue);
+            color: var(--tp-warm-cream);
             text-decoration: none;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            box-shadow: 0 10px 24px rgba(26, 26, 26, 0.22);
+            box-shadow: 0 10px 24px rgba(27, 59, 111, 0.22);
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
         .tp-hero-btn-primary:hover {
-            background: var(--brand-red);
+            background: var(--tp-terracotta);
             color: #ffffff;
             transform: translateY(-2px);
         }
 
         .tp-hero-btn-circle {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
-            background: var(--brand-red);
+            background: var(--tp-terracotta);
             color: #ffffff;
             display: grid;
             place-items: center;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         .tp-hero-btn-primary:hover .tp-hero-btn-circle {
-            background: #ffffff;
-            color: var(--brand-red);
+            background: var(--tp-warm-cream);
+            color: var(--tp-terracotta);
         }
 
         .tp-hero-btn-secondary {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            height: 46px;
-            padding: 0 20px;
+            gap: 7px;
+            height: 42px;
+            padding: 0 18px;
             border-radius: 999px;
-            background: #ffffff;
-            color: #111827;
-            border: 1px solid rgba(15, 23, 42, 0.14);
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--tp-deep-blue);
+            border: 1px solid rgba(27, 59, 111, 0.14);
             text-decoration: none;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 600;
+            box-shadow: 0 8px 20px rgba(27, 59, 111, 0.08);
             transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
         }
 
         .tp-hero-btn-secondary:hover {
-            border-color: var(--brand-teal);
-            color: var(--brand-teal);
+            border-color: var(--tp-african-green);
+            color: var(--tp-african-green);
             transform: translateY(-2px);
         }
 
         /* Bottom Center Scroll Cue */
         .tp-hero-scroll {
+            justify-self: center;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(15, 23, 42, 0.1);
-            color: #1a1a1a;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(27, 59, 111, 0.12);
+            color: var(--tp-deep-blue);
             text-decoration: none;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 20px rgba(27, 59, 111, 0.1);
             transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
         }
 
@@ -539,81 +552,73 @@ try {
         }
 
         .tp-hero-scroll:hover {
-            background: var(--brand-red);
+            background: var(--tp-terracotta);
             color: #ffffff;
             transform: translateY(2px);
         }
 
-        /* Bottom Right Glass Stat Cards */
+        /* Bottom Right Single Frosted Card */
         .tp-hero-cards {
+            justify-self: end;
             display: flex;
-            align-items: stretch;
-            justify-content: flex-end;
-            gap: 12px;
+            align-items: flex-end;
         }
 
         .tp-hero-glass-card {
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.72);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.94);
-            border-radius: 18px;
-            padding: 16px 18px;
-            min-width: 160px;
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            padding: 14px 18px;
+            min-width: 190px;
+            max-width: 220px;
             text-decoration: none;
-            color: #111827;
-            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            color: var(--tp-deep-blue);
+            box-shadow: 0 12px 30px rgba(27, 59, 111, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            gap: 6px;
         }
 
         .tp-hero-glass-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.11);
-        }
-
-        .tp-hero-glass-card.is-accent {
-            background: linear-gradient(135deg, rgba(27, 59, 111, 0.94) 0%, rgba(200, 75, 49, 0.92) 100%);
-            border-color: rgba(255, 255, 255, 0.18);
-            color: var(--tp-warm-cream);
+            border-color: rgba(31, 122, 82, 0.35);
+            box-shadow: 0 18px 36px rgba(27, 59, 111, 0.12);
         }
 
         .tp-glass-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 8px;
+            gap: 10px;
         }
 
         .tp-glass-metric {
-            font-size: 1.35rem;
-            font-weight: 700;
-            line-height: 1.05;
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--tp-deep-blue);
         }
 
         .tp-glass-arrow {
-            width: 26px;
-            height: 26px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            background: rgba(15, 23, 42, 0.06);
+            background: var(--tp-warm-cream);
+            color: var(--tp-terracotta);
             display: grid;
             place-items: center;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             flex-shrink: 0;
-        }
-
-        .tp-hero-glass-card.is-accent .tp-glass-arrow {
-            background: rgba(255, 255, 255, 0.16);
         }
 
         .tp-glass-label {
             font-size: 0.78rem;
-            font-weight: 500;
+            font-weight: 600;
             line-height: 1.35;
-            opacity: 0.85;
+            color: var(--tp-muted);
         }
 
         @media (max-width: 992px) {
@@ -631,7 +636,9 @@ try {
             .tp-hero {
                 margin: 6px 6px 14px;
                 padding: 100px 18px 22px;
-                min-height: auto;
+                height: auto;
+                min-height: calc(100svh - 12px);
+                justify-content: space-between;
                 border-radius: 18px;
                 gap: 16px;
             }
@@ -661,11 +668,16 @@ try {
             }
 
             .tp-hero-bottom {
+                position: relative;
+                left: auto;
+                right: auto;
+                bottom: auto;
                 grid-template-columns: 1fr;
-                gap: 16px;
+                gap: 14px;
             }
 
             .tp-hero-copy {
+                justify-self: stretch;
                 max-width: 100%;
             }
 
@@ -674,12 +686,12 @@ try {
             }
 
             .tp-hero-cards {
-                justify-content: stretch;
+                justify-self: stretch;
             }
 
             .tp-hero-glass-card {
-                flex: 1 1 0;
-                min-width: 0;
+                max-width: none;
+                width: 100%;
             }
         }
 
@@ -1867,8 +1879,7 @@ try {
             <div class="tp-hero-bottom">
                 <div class="tp-hero-copy">
                     <span class="tp-hero-kicker">Turning Point</span>
-                    <h2 class="tp-hero-title">Transforming Everyday</h2>
-                    <p class="tp-hero-desc">Amplifying grassroots voices and celebrating stories of positive change, leadership, and culture across Africa.</p>
+                    <h2 class="tp-hero-title">Transforming <em>Everyday</em></h2>
                     <div class="tp-hero-actions">
                         <a href="#latest" class="tp-hero-btn-primary">
                             <span>Read Latest Issue</span>
@@ -1876,7 +1887,7 @@ try {
                         </a>
                         <a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>shop" target="_blank" class="tp-hero-btn-secondary">
                             <i class="fas fa-shopping-bag"></i>
-                            <span>Order Print Copy</span>
+                            <span>Order Print</span>
                         </a>
                     </div>
                 </div>
@@ -1891,14 +1902,7 @@ try {
                             <span class="tp-glass-metric"><?= count($editions) ?>+</span>
                             <span class="tp-glass-arrow"><i class="fas fa-arrow-up" style="transform: rotate(45deg);"></i></span>
                         </div>
-                        <span class="tp-glass-label">Print &amp; Digital Magazine Editions</span>
-                    </a>
-                    <a href="<?= defined('BASE_URL') ? BASE_URL : '/turningpoint/' ?>spotlight" class="tp-hero-glass-card is-accent">
-                        <div class="tp-glass-top">
-                            <span class="tp-glass-metric">Spotlight</span>
-                            <span class="tp-glass-arrow"><i class="fas fa-arrow-up" style="transform: rotate(45deg);"></i></span>
-                        </div>
-                        <span class="tp-glass-label">Changemakers &amp; Grassroots Stories</span>
+                        <span class="tp-glass-label">Print &amp; Digital Editions</span>
                     </a>
                 </div>
             </div>
