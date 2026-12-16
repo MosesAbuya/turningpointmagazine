@@ -42,6 +42,15 @@ closeConnection($pdo_nav);
         <a href="<?= $baseUrl ?>" aria-label="Turning Point Home">
             <h1 class="tp-logo-text">Turning Point</h1>
         </a>
+        <!-- SEASONAL HOLIDAY DECORATION (Temporary) -->
+        <iframe
+            class="tp-nav-holiday-lottie"
+            data-holiday-src="https://lottie.host/embed/19ef49ab-dac6-4d0e-b306-fea9de85de4f/68lD3c0YHO.lottie"
+            title=""
+            aria-hidden="true"
+            loading="lazy"
+            tabindex="-1"
+        ></iframe>
     </div>
 </header>
 
@@ -70,6 +79,15 @@ closeConnection($pdo_nav);
     <!-- Top Utility Strip -->
     <div class="tp-mega-utility">
         <div class="tp-mega-utility-left">
+            <!-- SEASONAL HOLIDAY DECORATION (Temporary) -->
+            <iframe
+                class="tp-mega-holiday-lottie"
+                data-holiday-src="https://lottie.host/embed/3f5785c2-7ee5-4e02-ab87-70b8a5b40e05/hft2A87bp4.lottie"
+                title=""
+                aria-hidden="true"
+                loading="lazy"
+                tabindex="-1"
+            ></iframe>
             <span>Africa's News &amp; Culture &middot; Amplifying Grassroots Voices</span>
         </div>
         <div class="tp-mega-utility-links">
@@ -263,6 +281,17 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (!toggleBtn || !megaMenu || !backdrop) return;
 
+    function loadHolidayLotties(scope) {
+        scope.querySelectorAll("iframe[data-holiday-src]").forEach(function(frame) {
+            if (!frame.getAttribute("src")) {
+                frame.setAttribute("src", frame.getAttribute("data-holiday-src"));
+                frame.addEventListener("load", function() {
+                    frame.classList.add("is-ready");
+                }, { once: true });
+            }
+        });
+    }
+
     function setMenuOpen(isOpen) {
         megaMenu.classList.toggle("is-open", isOpen);
         backdrop.classList.toggle("is-open", isOpen);
@@ -272,6 +301,18 @@ document.addEventListener("DOMContentLoaded", function() {
         megaMenu.setAttribute("aria-hidden", String(!isOpen));
         if (btnLabel) btnLabel.textContent = isOpen ? "Close" : "Menu";
         document.body.classList.toggle("tp-mega-open", isOpen);
+        if (isOpen) loadHolidayLotties(megaMenu);
+    }
+
+    // Lazy-load navbar seasonal badge once browser is idle
+    const navHeader = document.getElementById("tp-top-logo-header");
+    if (navHeader) {
+        const scheduleNavLottie = function() { loadHolidayLotties(navHeader); };
+        if ("requestIdleCallback" in window) {
+            requestIdleCallback(scheduleNavLottie, { timeout: 1800 });
+        } else {
+            setTimeout(scheduleNavLottie, 600);
+        }
     }
 
     toggleBtn.addEventListener("click", function() {

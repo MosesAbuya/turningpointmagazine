@@ -1824,6 +1824,136 @@ try {
             .tp-marquee-dup {
                 display: none;
             }
+
+            .tp-holiday-snow span:nth-child(n+7) {
+                display: none;
+            }
+
+            .tp-hero-holiday-left,
+            .tp-hero-holiday-right,
+            .tp-hero-holiday-mid {
+                width: 40px;
+                height: 40px;
+            }
+
+            .tp-hero-holiday-mid {
+                top: 128px;
+                right: 18px;
+                bottom: auto;
+            }
+        }
+
+        /* --- SEASONAL HOLIDAY DECORATIONS (Temporary — safe to remove) --- */
+        .tp-holiday-lottie {
+            border: none;
+            background: transparent;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+
+        .tp-holiday-lottie.is-ready {
+            opacity: 1;
+        }
+
+        .tp-hero-holiday-left,
+        .tp-hero-holiday-right,
+        .tp-hero-holiday-mid {
+            position: absolute;
+            z-index: 3;
+            width: 52px;
+            height: 52px;
+        }
+
+        .tp-hero-holiday-left {
+            top: 84px;
+            left: 28px;
+        }
+
+        .tp-hero-holiday-right {
+            top: 86px;
+            right: 28px;
+        }
+
+        .tp-hero-holiday-mid {
+            bottom: 126px;
+            right: 34px;
+        }
+
+        .tp-section-holiday-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            vertical-align: middle;
+        }
+
+        .tp-section-holiday-lottie {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .tp-holiday-snow {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .tp-holiday-snow span {
+            position: absolute;
+            top: -12px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+            will-change: transform;
+            animation: tpSnowFall linear infinite;
+        }
+
+        .tp-holiday-snow span.is-glitter {
+            width: 5px;
+            height: 5px;
+            background: rgba(229, 169, 59, 0.82);
+            box-shadow: 0 0 8px rgba(229, 169, 59, 0.75);
+        }
+
+        .tp-holiday-snow span:nth-child(1)  { left: 7%;  animation-duration: 9s;   animation-delay: -2s; }
+        .tp-holiday-snow span:nth-child(2)  { left: 16%; animation-duration: 11s;  animation-delay: -5s; transform: scale(0.8); }
+        .tp-holiday-snow span:nth-child(3)  { left: 25%; animation-duration: 8.5s; animation-delay: -1s; }
+        .tp-holiday-snow span:nth-child(4)  { left: 34%; animation-duration: 12s;  animation-delay: -7s; }
+        .tp-holiday-snow span:nth-child(5)  { left: 43%; animation-duration: 10s;  animation-delay: -3s; }
+        .tp-holiday-snow span:nth-child(6)  { left: 53%; animation-duration: 9.5s; animation-delay: -6s; }
+        .tp-holiday-snow span:nth-child(7)  { left: 62%; animation-duration: 11.5s;animation-delay: -4s; }
+        .tp-holiday-snow span:nth-child(8)  { left: 71%; animation-duration: 8.8s; animation-delay: -2.5s; }
+        .tp-holiday-snow span:nth-child(9)  { left: 80%; animation-duration: 10.5s;animation-delay: -8s; }
+        .tp-holiday-snow span:nth-child(10) { left: 88%; animation-duration: 9.2s; animation-delay: -1.5s; }
+        .tp-holiday-snow span:nth-child(11) { left: 94%; animation-duration: 12.5s;animation-delay: -5.5s; }
+        .tp-holiday-snow span:nth-child(12) { left: 12%; animation-duration: 10.8s;animation-delay: -9s; }
+
+        @keyframes tpSnowFall {
+            0% {
+                transform: translate3d(0, -10px, 0);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.9;
+            }
+            88% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translate3d(24px, 95vh, 0);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tp-holiday-snow {
+                display: none;
+            }
         }
 
         /* ---
@@ -1864,6 +1994,37 @@ try {
     <main class="et-main">
 
         <section class="tp-hero fade-in-up" id="hero">
+            <!-- SEASONAL HOLIDAY DECORATION (Temporary) -->
+            <div class="tp-holiday-snow" aria-hidden="true">
+                <span></span><span class="is-glitter"></span><span></span><span class="is-glitter"></span>
+                <span></span><span class="is-glitter"></span><span></span><span class="is-glitter"></span>
+                <span></span><span class="is-glitter"></span><span></span><span class="is-glitter"></span>
+            </div>
+            <iframe
+                class="tp-holiday-lottie tp-hero-holiday-left"
+                data-holiday-src="https://lottie.host/embed/10dc2c2e-04ea-46df-ac67-c94f2da4df7f/NzCueuH6UT.lottie"
+                title=""
+                aria-hidden="true"
+                loading="lazy"
+                tabindex="-1"
+            ></iframe>
+            <iframe
+                class="tp-holiday-lottie tp-hero-holiday-right"
+                data-holiday-src="https://lottie.host/embed/da0fca9a-2ddd-408c-ad21-49da21eb4175/knPvfUqQIX.lottie"
+                title=""
+                aria-hidden="true"
+                loading="lazy"
+                tabindex="-1"
+            ></iframe>
+            <iframe
+                class="tp-holiday-lottie tp-hero-holiday-mid"
+                data-holiday-src="https://lottie.host/embed/3f5785c2-7ee5-4e02-ab87-70b8a5b40e05/hft2A87bp4.lottie"
+                title=""
+                aria-hidden="true"
+                loading="lazy"
+                tabindex="-1"
+            ></iframe>
+
             <div class="tp-hero-watermark" aria-hidden="true">
                 <span class="tp-hero-bg-lockup">
                     <span class="tp-hero-bg-word">Transforming</span>
@@ -2709,7 +2870,18 @@ try {
         <div class="tp-subscribe-bento">
             <div class="tp-subscribe-pitch">
                 <span class="tp-eyebrow-pill" style="color: var(--tp-african-green);">Newsletter</span>
-                <h2>Stay Inspired. <em>Stay Informed.</em></h2>
+                <h2 class="tp-section-holiday-wrap">
+                    <span>Stay Inspired. <em>Stay Informed.</em></span>
+                    <!-- SEASONAL HOLIDAY DECORATION (Temporary) -->
+                    <iframe
+                        class="tp-holiday-lottie tp-section-holiday-lottie"
+                        data-holiday-src="https://lottie.host/embed/3f5785c2-7ee5-4e02-ab87-70b8a5b40e05/hft2A87bp4.lottie"
+                        title=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        tabindex="-1"
+                    ></iframe>
+                </h2>
                 <p>Subscribe for new magazine editions, exclusive spotlight interviews, and community events delivered straight to your inbox.</p>
                 <div class="tp-avatar-cluster">
                     <div class="tp-avatar-stack">
@@ -2856,7 +3028,18 @@ try {
     <section class="page-section" id="partners-section" data-reveal>
         <div style="text-align: center; margin-bottom: 26px;">
             <span class="tp-eyebrow-pill" style="color: var(--tp-african-green);">Trusted Network</span>
-            <h2 class="tp-display-h2" style="margin-top: 10px;">Our <em>Partners</em></h2>
+            <h2 class="tp-display-h2 tp-section-holiday-wrap" style="margin-top: 10px;">
+                <span>Our <em>Partners</em></span>
+                <!-- SEASONAL HOLIDAY DECORATION (Temporary) -->
+                <iframe
+                    class="tp-holiday-lottie tp-section-holiday-lottie"
+                    data-holiday-src="https://lottie.host/embed/da0fca9a-2ddd-408c-ad21-49da21eb4175/knPvfUqQIX.lottie"
+                    title=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    tabindex="-1"
+                ></iframe>
+            </h2>
         </div>
 
         <div class="tp-partners-crown">
@@ -2979,6 +3162,37 @@ try {
                 revealEls.forEach(function (el) { io.observe(el); });
             } else {
                 revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+            }
+
+            // Lazy-load seasonal Lottie embeds only when near viewport (or idle for hero)
+            function activateHolidayFrame(frame) {
+                if (frame.getAttribute('src')) return;
+                var src = frame.getAttribute('data-holiday-src');
+                if (!src) return;
+                frame.setAttribute('src', src);
+                frame.addEventListener('load', function () {
+                    frame.classList.add('is-ready');
+                }, { once: true });
+            }
+
+            var holidayFrames = document.querySelectorAll('iframe.tp-holiday-lottie[data-holiday-src]');
+            if ('IntersectionObserver' in window && holidayFrames.length) {
+                var holidayIo = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            var target = entry.target;
+                            holidayIo.unobserve(target);
+                            if ('requestIdleCallback' in window) {
+                                requestIdleCallback(function () { activateHolidayFrame(target); }, { timeout: 1500 });
+                            } else {
+                                setTimeout(function () { activateHolidayFrame(target); }, 250);
+                            }
+                        }
+                    });
+                }, { rootMargin: '120px 0px' });
+                holidayFrames.forEach(function (f) { holidayIo.observe(f); });
+            } else {
+                holidayFrames.forEach(activateHolidayFrame);
             }
         })();
     </script>

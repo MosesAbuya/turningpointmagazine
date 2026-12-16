@@ -57,6 +57,36 @@ body.tp-mega-open {
 .tp-nav-logo {
   pointer-events: auto;
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* SEASONAL HOLIDAY DECORATION (Temporary) */
+.tp-nav-holiday-lottie,
+.tp-mega-holiday-lottie {
+  border: none;
+  background: transparent;
+  pointer-events: none;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.tp-nav-holiday-lottie {
+  width: 40px;
+  height: 40px;
+}
+
+.tp-mega-holiday-lottie {
+  width: 30px;
+  height: 30px;
+  margin-right: 4px;
+}
+
+.tp-nav-holiday-lottie.is-ready,
+.tp-mega-holiday-lottie.is-ready {
+  opacity: 1;
 }
 
 .tp-nav-logo a {
